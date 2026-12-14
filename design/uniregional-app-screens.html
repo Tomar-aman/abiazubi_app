@@ -1,0 +1,1600 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UniRegional – Mobile App Screens</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  /* ===== Tokens (from uniregional_app/themes) ===== */
+  :root {
+    --orange: #F1841D; --orange-dark: #E46F05; --orange-hover: #D9720F;
+    --teal: #0096A4; --teal-dark: #005C66; --teal-hover: #007A86; --teal-tint: #E6FFFA;
+    --n900: #1A202C; --n800: #2D3748; --n700: #4A5568; --n600: #5A6475; --n500: #718096;
+    --n400: #A0AEC0; --n300: #CBD5E0; --n200: #E2E8F0; --n100: #EDF2F7; --n50: #F7FAFC;
+    --bg: #F5F7FA; --white: #FFFFFF;
+    --shadow-card: 0 4px 16px rgba(0,0,0,0.06);
+    --shadow-elev: 0 20px 40px -12px rgba(0,80,90,0.22);
+    --glow-orange: 0 10px 22px -6px rgba(241,132,29,0.55);
+    --glow-teal: 0 8px 18px -6px rgba(0,150,164,0.5);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Poppins', sans-serif; background: #E4E9EF; color: var(--n900); padding: 64px; }
+  .canvas-title { font-size: 36px; font-weight: 800; letter-spacing: -0.5px; }
+  .canvas-title span { color: var(--teal); }
+  .canvas-sub { color: var(--n600); font-size: 15px; margin: 6px 0 48px; }
+  .grid { display: flex; flex-wrap: wrap; gap: 64px 56px; align-items: flex-start; }
+  .screen-wrap { display: flex; flex-direction: column; gap: 14px; }
+  .screen-label { font-size: 14px; font-weight: 700; color: var(--n700); }
+  .screen-label b { color: var(--orange); margin-right: 6px; }
+
+  /* ===== Phone frame ===== */
+  .phone { width: 390px; height: 844px; border-radius: 44px; overflow: hidden; position: relative; background: var(--bg); box-shadow: 0 30px 60px -20px rgba(0,0,0,0.25); display: flex; flex-direction: column; }
+  .scroll { flex: 1; overflow: visible; position: relative; min-height: 0; }
+
+  /* Status bar */
+  .status { height: 47px; flex-shrink: 0; display: flex; justify-content: space-between; align-items: center; padding: 6px 28px 0 32px; font-weight: 600; font-size: 15px; color: var(--n900); position: relative; z-index: 3; }
+  .status.light { color: #fff; }
+  .status .ind { display: flex; gap: 6px; align-items: center; }
+  .status .sig { display: flex; gap: 2px; align-items: flex-end; }
+  .status .sig i { display: block; width: 3px; background: currentColor; border-radius: 1px; }
+  .status .bat { width: 25px; height: 12px; border: 1px solid currentColor; border-radius: 4px; padding: 1.5px; opacity: .9; }
+  .status .bat i { display: block; width: 100%; height: 100%; background: currentColor; border-radius: 2px; }
+
+  /* Logo */
+  .logo { display: inline-flex; align-items: center; gap: 2px; font-weight: 800; font-size: 22px; letter-spacing: -0.3px; line-height: 1; }
+  .logo .az { color: var(--teal); }
+  .logo .app { background: var(--orange); color: #fff; padding: 3px 7px 3px 5px; border-radius: 4px; }
+
+  /* App bar */
+  .appbar { height: 60px; flex-shrink: 0; display: flex; justify-content: space-between; align-items: center; padding: 0 20px; background: rgba(255,255,255,0.92); border-bottom: 1px solid var(--n100); position: relative; z-index: 3; }
+  .qr-btn { display: flex; align-items: center; gap: 6px; background: var(--orange); color: #fff; font-size: 13px; font-weight: 600; padding: 8px 12px; border-radius: 8px; }
+
+  /* Icons */
+  svg.ic { width: 24px; height: 24px; fill: currentColor; flex-shrink: 0; display: block; }
+  .ic-16 svg.ic { width: 16px; height: 16px; } .ic-18 svg.ic { width: 18px; height: 18px; } .ic-20 svg.ic { width: 20px; height: 20px; }
+
+  /* Buttons */
+  .btn { display: flex; align-items: center; justify-content: center; gap: 8px; font-weight: 700; border-radius: 12px; font-size: 16px; letter-spacing: 0.5px; }
+  .btn-primary { background: linear-gradient(135deg, var(--orange) 0%, var(--orange-dark) 100%); color: #fff; height: 56px; box-shadow: var(--glow-orange); }
+  .btn-outline { background: #fff; color: var(--teal); border: 1.5px solid var(--teal); height: 56px; }
+  .btn-teal { background: var(--teal); color: #fff; height: 44px; border-radius: 8px; font-size: 14px; font-weight: 600; }
+
+  /* Inputs */
+  .input { height: 52px; display: flex; align-items: center; gap: 10px; padding: 0 14px; border-radius: 12px; background: var(--n50); border: 1px solid var(--n200); font-size: 14px; color: var(--n400); }
+  .input .grow { flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .input .lead { color: var(--teal); }
+  .input .trail { color: var(--n500); }
+  .input.white { background: #fff; }
+  .row2 { display: flex; gap: 10px; } .row2 > * { flex: 1; min-width: 0; }
+
+  /* Chips */
+  .chip { display: inline-flex; align-items: center; gap: 4px; font-size: 11px; font-weight: 700; padding: 4px 9px; border-radius: 6px; }
+  .chip-teal { background: var(--teal-tint); color: var(--teal); }
+  .chip-neutral { background: var(--n100); color: var(--n700); }
+  .chip-outline { background: #fff; border: 1px solid var(--n200); color: var(--n700); font-weight: 600; }
+  .chip-glass { background: rgba(255,255,255,0.18); color: #fff; }
+
+  /* Teal header (Unternehmen / Stellen / Detail) */
+  .teal-head { background: linear-gradient(135deg, var(--teal) 0%, var(--teal-dark) 100%); color: #fff; position: relative; overflow: hidden; flex-shrink: 0; }
+  .teal-head::after { content: ""; position: absolute; width: 220px; height: 220px; border-radius: 50%; background: rgba(241,132,29,0.28); filter: blur(50px); right: -60px; top: -40px; }
+  .teal-head .inner { position: relative; z-index: 2; padding: 4px 24px 64px; text-align: center; }
+  .teal-head h1 { font-size: 25px; font-weight: 800; line-height: 1.2; letter-spacing: -0.3px; }
+  .teal-head p { font-size: 13px; color: rgba(255,255,255,0.88); margin-top: 8px; line-height: 1.55; }
+  .back { display: inline-flex; align-items: center; gap: 6px; background: rgba(255,255,255,0.14); color: #fff; font-size: 13px; font-weight: 600; padding: 7px 14px 7px 10px; border-radius: 8px; }
+
+  /* Cards */
+  .card { background: #fff; border-radius: 16px; box-shadow: var(--shadow-card); }
+  .search-card { background: #fff; border-radius: 16px; box-shadow: 0 10px 25px rgba(0,0,0,0.10); padding: 14px; display: flex; flex-direction: column; gap: 10px; margin: -44px 16px 0; position: relative; z-index: 4; }
+  .content { padding: 18px 16px 0; }
+  .overline { font-size: 10px; font-weight: 700; letter-spacing: 1px; color: var(--n500); text-transform: uppercase; }
+  .letters { display: flex; gap: 8px; margin-top: 10px; overflow: hidden; }
+  .key { min-width: 36px; height: 36px; border-radius: 8px; background: var(--n100); color: var(--n700); font-weight: 600; font-size: 13px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .key.on { background: var(--teal); color: #fff; padding: 0 12px; box-shadow: var(--glow-teal); }
+  .result-bar { display: flex; justify-content: space-between; align-items: center; margin: 18px 0 12px; }
+  .result-bar .count { color: var(--teal); font-size: 13px; font-weight: 600; }
+  .sort { display: flex; align-items: center; gap: 4px; background: #fff; border: 1px solid var(--n200); border-radius: 8px; padding: 6px 8px 6px 12px; font-size: 12px; font-weight: 600; color: var(--n700); }
+
+  /* Company logo placeholder */
+  .clogo { width: 56px; height: 56px; border-radius: 12px; background: #fff; border: 1px solid var(--n200); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .clogo .mark { width: 40px; height: 40px; border-radius: 10px; color: #fff; font-weight: 700; font-size: 14px; display: flex; align-items: center; justify-content: center; }
+
+  /* Company card */
+  .cgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .ccard { background: #fff; border-radius: 16px; box-shadow: var(--shadow-card); overflow: hidden; }
+  .ccard .top { background: var(--n50); display: flex; justify-content: center; padding: 18px 0; }
+  .ccard .top .clogo { width: 68px; height: 68px; } .ccard .top .clogo .mark { width: 50px; height: 50px; font-size: 16px; }
+  .ccard .body { padding: 12px 14px 14px; }
+  .ccard .name { font-size: 14px; font-weight: 700; line-height: 1.4; color: var(--n900); }
+  .ccard .city { display: flex; align-items: center; gap: 4px; color: var(--n500); font-size: 12px; font-weight: 500; margin-top: 6px; }
+  .ccard .city .ic-16 { color: var(--orange); }
+  .ccard .jobs { display: inline-block; margin-top: 8px; }
+
+  /* Job card */
+  .jcard { background: #fff; border-radius: 16px; box-shadow: var(--shadow-card); padding: 16px 16px 14px; display: flex; flex-direction: column; gap: 12px; margin-bottom: 12px; }
+  .jcard .head { display: flex; gap: 12px; }
+  .jcard .head .clogo { width: 48px; height: 48px; } .jcard .head .clogo .mark { width: 34px; height: 34px; font-size: 12px; }
+  .jcard .title { font-size: 16px; font-weight: 700; line-height: 1.4; margin-top: 5px; }
+  .meta { display: flex; flex-direction: column; gap: 6px; }
+  .meta .m { display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 500; color: var(--n700); }
+  .meta .m .ic-18 { color: var(--n400); }
+  .meta .m.light { color: var(--n500); }
+  .jcard .foot { border-top: 1px solid var(--n100); padding-top: 12px; display: flex; justify-content: flex-end; align-items: center; }
+  .link { display: flex; align-items: center; gap: 4px; color: var(--teal); font-weight: 700; font-size: 14px; }
+
+  /* Bottom nav */
+  .nav { height: 90px; flex-shrink: 0; background: #fff; border-radius: 24px 24px 0 0; box-shadow: 0 -2px 16px rgba(0,0,0,0.08); display: flex; flex-direction: column; align-items: center; padding-top: 8px; position: relative; z-index: 5; }
+  .nav .tabs { width: 100%; display: flex; justify-content: space-between; align-items: center; padding: 4px 8px 0; }
+  .tab { width: 72px; display: flex; flex-direction: column; align-items: center; gap: 2px; color: var(--n400); font-size: 10px; font-weight: 500; }
+  .tab .pill { padding: 3px 16px; border-radius: 999px; }
+  .tab.on { color: var(--teal); font-weight: 700; } .tab.on .pill { background: rgba(0,150,164,0.12); }
+  .tab-qr { width: 58px; height: 58px; border-radius: 50%; background: linear-gradient(135deg, var(--orange), var(--orange-dark)); color: #fff; display: flex; align-items: center; justify-content: center; box-shadow: var(--glow-orange), 0 0 0 5px #fff; margin-top: -26px; }
+  .home-ind { width: 134px; height: 5px; border-radius: 3px; background: var(--n900); margin-top: auto; margin-bottom: 8px; }
+  .home-ind.light { background: #fff; }
+
+  /* Detail */
+  .detail-card { background: #fff; border-radius: 16px; box-shadow: 0 10px 30px rgba(0,0,0,0.08); margin: -48px 16px 0; padding: 18px; position: relative; z-index: 4; }
+  .detail-card h2 { font-size: 21px; font-weight: 800; line-height: 1.3; letter-spacing: -0.2px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .section-title { font-size: 17px; font-weight: 700; color: var(--n800); margin: 22px 0 10px; }
+  .prose { font-size: 14px; line-height: 1.7; color: var(--n700); }
+  .prose h4 { font-size: 15px; color: var(--n800); margin: 14px 0 6px; }
+  .prose ul { padding-left: 18px; } .prose li { margin-bottom: 3px; }
+  .crow { display: flex; align-items: center; gap: 12px; padding: 9px 0; }
+  .crow .tile { width: 40px; height: 40px; border-radius: 8px; background: var(--teal-tint); color: var(--teal); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .crow .tile.grey { background: var(--n50); color: var(--n700); }
+  .crow .lbl { font-size: 10px; font-weight: 600; color: var(--n400); text-transform: uppercase; letter-spacing: 0.5px; }
+  .crow .val { font-size: 13px; font-weight: 600; color: var(--n800); }
+  .kv { display: flex; justify-content: space-between; font-size: 13px; padding: 8px 0; border-bottom: 1px solid var(--n100); }
+  .kv span:first-child { color: var(--n500); } .kv span:last-child { color: var(--n800); font-weight: 600; }
+  .action-bar { flex-shrink: 0; background: #fff; box-shadow: 0 -4px 20px rgba(0,0,0,0.08); padding: 14px 16px 0; height: 112px; display: flex; flex-direction: column; position: relative; z-index: 5; }
+  .action-bar .btns { display: flex; gap: 10px; }
+
+  /* Sheet / form */
+  .overlay { position: absolute; inset: 0; background: rgba(26,32,44,0.55); z-index: 6; }
+  .sheet { position: absolute; left: 0; right: 0; bottom: 0; top: 96px; background: #fff; border-radius: 24px 24px 0 0; z-index: 7; padding: 10px 20px 0; display: flex; flex-direction: column; }
+  .handle { width: 40px; height: 5px; border-radius: 3px; background: var(--n200); margin: 0 auto 14px; }
+  .field { margin-bottom: 12px; }
+  .field label { display: block; font-size: 11px; font-weight: 600; letter-spacing: 0.5px; text-transform: uppercase; color: #834331; margin-bottom: 6px; }
+  .field .input { height: 48px; background: #fff; border-color: var(--n200); color: var(--n900); }
+  .field .input.focus { border-color: var(--teal); box-shadow: 0 0 0 4px rgba(0,150,164,0.12); }
+  .textarea { border: 1px solid var(--n200); border-radius: 12px; padding: 12px 14px; font-size: 12.5px; line-height: 1.6; color: var(--n700); height: 128px; overflow: hidden; }
+  .upload { border: 1.5px dashed var(--teal); background: rgba(0,150,164,0.04); border-radius: 12px; padding: 12px 14px; display: flex; align-items: center; gap: 12px; color: var(--teal); font-size: 13px; font-weight: 600; }
+  .upload small { display: block; color: var(--n500); font-weight: 400; font-size: 11px; }
+  .check { display: flex; gap: 10px; align-items: flex-start; font-size: 12px; color: var(--n600); line-height: 1.5; margin: 4px 0 14px; }
+  .check .box { width: 20px; height: 20px; border-radius: 5px; background: var(--orange); color: #fff; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .check a { color: var(--teal); font-weight: 600; }
+
+  /* Blobs */
+  .blob { position: absolute; border-radius: 50%; filter: blur(55px); pointer-events: none; }
+
+  /* QR */
+  .qr-screen { background: radial-gradient(circle at 50% 40%, #2a3b3e 0%, #0e1719 70%); color: #fff; }
+  .qr-frame { position: absolute; left: 70px; top: 230px; width: 250px; height: 250px; }
+  .qr-frame .c { position: absolute; width: 44px; height: 44px; border: 5px solid var(--orange); }
+  .qr-frame .tl { top: 0; left: 0; border-right: 0; border-bottom: 0; border-radius: 18px 0 0 0; }
+  .qr-frame .tr { top: 0; right: 0; border-left: 0; border-bottom: 0; border-radius: 0 18px 0 0; }
+  .qr-frame .bl { bottom: 0; left: 0; border-right: 0; border-top: 0; border-radius: 0 0 0 18px; }
+  .qr-frame .br { bottom: 0; right: 0; border-left: 0; border-top: 0; border-radius: 0 0 18px 0; }
+  .qr-frame .line { position: absolute; left: 18px; right: 18px; top: 118px; height: 3px; border-radius: 2px; background: linear-gradient(90deg, transparent, var(--teal), transparent); box-shadow: 0 0 18px 4px rgba(0,150,164,0.6); }
+  .round-btn { width: 56px; height: 56px; border-radius: 50%; background: rgba(255,255,255,0.14); display: flex; align-items: center; justify-content: center; color: #fff; }
+
+  /* Favourite (heart) */
+  .fav { width: 34px; height: 34px; border-radius: 50%; background: #fff; display: flex; align-items: center; justify-content: center; color: var(--n400); box-shadow: 0 2px 8px rgba(0,0,0,0.10); flex-shrink: 0; }
+  .fav.on { color: var(--orange); }
+  .fav.glass { background: rgba(255,255,255,0.16); color: #fff; box-shadow: none; }
+  .fav.glass.on { background: #fff; color: var(--orange); }
+  .ccard .top { position: relative; }
+  .ccard .top .fav { position: absolute; top: 10px; right: 10px; width: 30px; height: 30px; }
+  .jcard .head > div:nth-child(2), .jcard .head > div:first-child:not(.clogo) { flex: 1; }
+  .head-row { display: flex; justify-content: space-between; align-items: center; }
+  .seg { background: #fff; border-radius: 16px; padding: 6px; display: flex; gap: 6px; box-shadow: 0 10px 25px rgba(0,0,0,0.10); margin: -44px 16px 0; position: relative; z-index: 4; }
+  .seg div { flex: 1; height: 44px; border-radius: 12px; display: flex; align-items: center; justify-content: center; gap: 6px; font-size: 14px; font-weight: 600; color: var(--n600); }
+  .seg div.on { background: var(--teal); color: #fff; box-shadow: var(--glow-teal); }
+  .tip { border: 1.5px dashed var(--n300); border-radius: 16px; padding: 18px; text-align: center; margin-top: 14px; display: flex; flex-direction: column; align-items: center; gap: 8px; }
+  .tip .t { font-size: 13px; color: var(--n600); line-height: 1.55; }
+  .badge-count { background: var(--orange); color: #fff; font-size: 11px; font-weight: 700; min-width: 22px; height: 22px; border-radius: 11px; display: flex; align-items: center; justify-content: center; padding: 0 7px; }
+
+  /* Long (full scroll) detail screens */
+  .phone.long { height: auto; }
+  .phone.long .scroll { flex: none; }
+  .sec { font-size: 17px; font-weight: 700; color: var(--n800); margin: 24px 0 12px; display: flex; justify-content: space-between; align-items: center; }
+  .sec small { font-size: 12px; font-weight: 600; color: var(--n500); }
+  .hscroll { display: flex; gap: 12px; margin-right: -16px; overflow: hidden; }
+  .video { position: relative; border-radius: 14px; overflow: hidden; aspect-ratio: 16/9; background: linear-gradient(135deg, #2D3748, #1A202C); flex-shrink: 0; box-shadow: var(--shadow-card); }
+  .video .ph { position: absolute; inset: 0; background: radial-gradient(circle at 30% 30%, rgba(0,150,164,0.55), transparent 55%), radial-gradient(circle at 80% 70%, rgba(241,132,29,0.45), transparent 50%); }
+  .video .play { position: absolute; left: 50%; top: 50%; transform: translate(-50%,-50%); width: 60px; height: 42px; border-radius: 12px; background: #FF0000; display: flex; align-items: center; justify-content: center; color: #fff; box-shadow: 0 6px 16px rgba(0,0,0,0.35); }
+  .video .cap { position: absolute; left: 12px; right: 12px; bottom: 10px; color: #fff; font-size: 12px; font-weight: 600; display: flex; justify-content: space-between; text-shadow: 0 1px 4px rgba(0,0,0,0.5); }
+  .video .ttl { position: absolute; left: 12px; top: 10px; right: 12px; color: #fff; font-size: 13px; font-weight: 700; text-shadow: 0 1px 4px rgba(0,0,0,0.5); }
+  .gallery { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .photo { position: relative; aspect-ratio: 4/3; border-radius: 12px; overflow: hidden; display: flex; align-items: center; justify-content: center; color: rgba(255,255,255,0.75); }
+  .photo.big { grid-column: span 2; aspect-ratio: 16/9; }
+  .photo .more { position: absolute; inset: 0; background: rgba(26,32,44,0.55); color: #fff; font-size: 20px; font-weight: 700; display: flex; align-items: center; justify-content: center; }
+  .p1 { background: linear-gradient(160deg, #7FC8D0 0%, #0096A4 55%, #005C66 100%); }
+  .p2 { background: linear-gradient(160deg, #FBD38D 0%, #F1841D 60%, #C05621 100%); }
+  .p3 { background: linear-gradient(160deg, #CBD5E0 0%, #718096 60%, #2D3748 100%); }
+  .p4 { background: linear-gradient(160deg, #B2F5EA 0%, #4FD1C5 50%, #2C7A7B 100%); }
+  .p5 { background: linear-gradient(160deg, #FEEBC8 0%, #ED8936 55%, #7B341E 100%); }
+  .docs { background: #fff; border-radius: 16px; box-shadow: var(--shadow-card); padding: 4px 14px; }
+  .doc { display: flex; align-items: center; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--n100); }
+  .doc:last-child { border-bottom: 0; }
+  .doc .ft { width: 40px; height: 40px; border-radius: 10px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .doc .ft.pdf { background: #FFF5F5; color: #E53E3E; } .doc .ft.word { background: #EBF8FF; color: #2B6CB0; }
+  .doc .nm { flex: 1; min-width: 0; font-size: 13px; font-weight: 600; color: var(--n800); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .doc .nm small { display: block; font-size: 11px; font-weight: 500; color: var(--n500); }
+  .doc .dl { width: 34px; height: 34px; border-radius: 50%; background: var(--teal-tint); color: var(--teal); display: flex; align-items: center; justify-content: center; }
+  .crow .sub { font-size: 11px; color: var(--n500); font-weight: 500; }
+  .prose p { margin-bottom: 10px; }
+  .mini-company { background: #fff; border-radius: 16px; box-shadow: var(--shadow-card); padding: 14px; display: flex; align-items: center; gap: 12px; }
+
+  .mini-act { display: flex; gap: 8px; }
+  .mini-act span { height: 34px; padding: 0 10px; gap: 5px; font-size: 12px; font-weight: 700; border-radius: 10px; background: var(--teal-tint); color: var(--teal); display: flex; align-items: center; justify-content: center; }
+  .dir-btn { display: flex; align-items: center; justify-content: center; gap: 8px; height: 46px; border-radius: 10px; background: var(--teal); color: #fff; font-size: 14px; font-weight: 700; margin-top: 10px; box-shadow: var(--glow-teal); }
+  .dir-btn .t { flex: 1; text-align: left; }
+  .dir-btn { padding: 0 16px; }
+
+  /* ===== Employer area ===== */
+  .fab { position: absolute; right: 20px; bottom: 108px; width: 58px; height: 58px; border-radius: 18px; background: linear-gradient(135deg, var(--orange), var(--orange-dark)); color: #fff; display: flex; align-items: center; justify-content: center; box-shadow: var(--glow-orange); z-index: 6; }
+  .mcard { background: #fff; border-radius: 16px; box-shadow: var(--shadow-card); padding: 14px 14px 12px; margin-bottom: 12px; }
+  .mcard .row { display: flex; gap: 12px; align-items: center; }
+  .mcard .nm { font-size: 15px; font-weight: 700; color: var(--n900); line-height: 1.35; }
+  .mcard .sb { font-size: 12px; color: var(--n500); margin-top: 3px; display: flex; align-items: center; gap: 4px; }
+  .mcard .acts { display: flex; gap: 8px; margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--n100); }
+  .act { flex: 1; height: 36px; border-radius: 10px; display: flex; align-items: center; justify-content: center; gap: 6px; font-size: 12px; font-weight: 700; }
+  .act.edit { background: var(--teal-tint); color: var(--teal); }
+  .act.qr { background: var(--n100); color: var(--n700); }
+  .act.del { background: #FFF5F5; color: #E53E3E; }
+  .st { font-size: 11px; font-weight: 700; padding: 4px 9px; border-radius: 999px; flex-shrink: 0; display: inline-flex; align-items: center; gap: 5px; }
+  .st::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+  .st.on { background: #F0FFF4; color: #2F855A; } .st.off { background: var(--n100); color: var(--n500); }
+  .ibtn { width: 36px; height: 36px; border-radius: 10px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .ibtn.edit { background: var(--teal-tint); color: var(--teal); } .ibtn.del { background: #FFF5F5; color: #E53E3E; }
+  .srow { background: #fff; border-radius: 14px; box-shadow: var(--shadow-card); padding: 12px 12px 12px 14px; display: flex; align-items: center; gap: 12px; margin-bottom: 10px; font-size: 15px; font-weight: 600; color: var(--n800); }
+  .srow .grow { flex: 1; }
+  .fbar { height: 60px; flex-shrink: 0; display: flex; align-items: center; gap: 12px; padding: 0 16px; background: #fff; border-bottom: 1px solid var(--n100); font-size: 17px; font-weight: 700; }
+  .fbar .bk { width: 38px; height: 38px; border-radius: 12px; background: var(--n100); display: flex; align-items: center; justify-content: center; color: var(--n800); }
+  .fcard { background: #fff; border-radius: 16px; box-shadow: var(--shadow-card); padding: 16px; margin-bottom: 14px; }
+  .fcard h5 { font-size: 15px; font-weight: 700; color: var(--n900); margin-bottom: 14px; display: flex; align-items: center; gap: 8px; }
+  .fcard h5 .ic-20 { color: var(--teal); }
+  .fcard .field:last-child { margin-bottom: 0; }
+  .req { color: #E53E3E; }
+  .tgl-row { display: flex; align-items: center; justify-content: space-between; font-size: 14px; font-weight: 600; color: var(--n800); }
+  .tgl-row .on { color: #2F855A; }
+  .tgl-row small { display: block; font-size: 12px; font-weight: 400; color: var(--n500); }
+  .tgl { width: 46px; height: 28px; border-radius: 14px; background: #38A169; position: relative; flex-shrink: 0; }
+  .tgl::after { content: ""; position: absolute; right: 3px; top: 3px; width: 22px; height: 22px; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px rgba(0,0,0,0.2); }
+  .mchips { display: flex; flex-wrap: wrap; gap: 8px; border: 1px solid var(--n200); border-radius: 12px; padding: 10px; }
+  .mchip { display: inline-flex; align-items: center; gap: 6px; background: var(--teal-tint); color: var(--teal); font-size: 12px; font-weight: 700; padding: 6px 8px 6px 11px; border-radius: 8px; }
+  .mchip.add { background: #fff; border: 1.5px dashed var(--n300); color: var(--n600); padding: 5px 11px; }
+  .editor { border: 1px solid var(--n200); border-radius: 12px; overflow: hidden; }
+  .editor .tb { display: flex; gap: 4px; padding: 8px; background: var(--n50); border-bottom: 1px solid var(--n200); }
+  .editor .tb > span { width: 32px; height: 30px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 700; color: var(--n700); }
+  .editor .tb > span.on { background: #fff; color: var(--teal); box-shadow: 0 1px 3px rgba(0,0,0,0.08); }
+  .editor .tx { padding: 12px 14px; font-size: 13px; line-height: 1.65; color: var(--n700); }
+  .logo-up { display: flex; align-items: center; gap: 16px; }
+  .logo-up .lg { width: 84px; height: 84px; border-radius: 18px; border: 1.5px dashed var(--teal); display: flex; align-items: center; justify-content: center; position: relative; background: rgba(0,150,164,0.04); }
+  .logo-up .badge { position: absolute; right: -6px; bottom: -6px; width: 28px; height: 28px; border-radius: 50%; background: var(--orange); color: #fff; display: flex; align-items: center; justify-content: center; border: 2px solid #fff; }
+  .thumbs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .thumbs .photo { aspect-ratio: 1; }
+  .thumbs .x { position: absolute; top: 6px; right: 6px; width: 22px; height: 22px; border-radius: 50%; background: rgba(26,32,44,0.65); color: #fff; display: flex; align-items: center; justify-content: center; }
+  .thumbs .addt { aspect-ratio: 1; border-radius: 12px; border: 1.5px dashed var(--teal); color: var(--teal); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; font-size: 11px; font-weight: 700; background: rgba(0,150,164,0.04); }
+  .linkbtn { display: inline-flex; align-items: center; gap: 6px; color: var(--teal); font-size: 13px; font-weight: 700; margin-top: 2px; }
+  .vrow { display: flex; gap: 8px; align-items: center; margin-bottom: 10px; } .vrow .input { flex: 1; min-width: 0; height: 48px; }
+  .stat { background: #fff; border-radius: 16px; box-shadow: var(--shadow-card); padding: 14px; }
+  .stat .ti { width: 38px; height: 38px; border-radius: 10px; display: flex; align-items: center; justify-content: center; }
+  .stat .n { font-size: 24px; font-weight: 800; margin-top: 10px; letter-spacing: -0.5px; }
+  .stat .l { font-size: 12px; color: var(--n500); font-weight: 500; }
+  .sgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: -48px 16px 0; position: relative; z-index: 4; }
+  .role { background: #fff; border-radius: 20px; padding: 18px; display: flex; gap: 14px; align-items: center; box-shadow: 0 10px 25px rgba(0,0,0,0.10); }
+  .role .ti { width: 52px; height: 52px; border-radius: 14px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .role .t { font-size: 16px; font-weight: 700; } .role .d { font-size: 12px; color: var(--n500); margin-top: 3px; line-height: 1.45; }
+  .dialog { position: absolute; left: 24px; right: 24px; top: 270px; background: #fff; border-radius: 24px; padding: 24px 20px 20px; z-index: 8; text-align: center; box-shadow: 0 30px 60px -10px rgba(0,0,0,0.4); }
+  .dialog .ico { width: 64px; height: 64px; border-radius: 50%; background: #FFF5F5; color: #E53E3E; display: flex; align-items: center; justify-content: center; margin: 0 auto 14px; }
+
+  /* Menu */
+  .menu-item { display: flex; align-items: center; gap: 14px; padding: 14px 16px; border-bottom: 1px solid var(--n100); font-size: 15px; font-weight: 600; color: var(--n800); }
+  .menu-item:last-child { border-bottom: 0; }
+  .menu-item .tile { width: 40px; height: 40px; border-radius: 10px; display: flex; align-items: center; justify-content: center; background: var(--teal-tint); color: var(--teal); }
+  .menu-item .grow { flex: 1; }
+  .menu-item .chev { color: var(--n400); transform: rotate(-90deg); }
+  .lang-switch { position: fixed; top: 18px; right: 22px; z-index: 50; display: flex; gap: 4px; padding: 4px; background: #fff; border-radius: 12px; box-shadow: 0 6px 20px rgba(0,0,0,.12); }
+  .lang-switch button { font: 700 13px Poppins, sans-serif; border: 0; background: none; color: #5A6475; padding: 7px 14px; border-radius: 9px; cursor: pointer; }
+  .lang-switch button.on { background: #0096A4; color: #fff; }
+  .input.ro { background: var(--n100) !important; color: var(--n700) !important; border-color: var(--n200); }
+  .hint { display: flex; align-items: center; gap: 5px; font-size: 11px; color: var(--n500); margin-top: 6px; }
+  .desc-prev { font-size: 13px; line-height: 1.6; color: var(--n700); display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+</style>
+</head>
+<body>
+<div class="lang-switch" role="group" aria-label="Language">
+  <button data-lang="de" class="on">DE</button><button data-lang="en">EN</button>
+</div>
+
+<div class="canvas-title">Uni<span>Regional</span> – Mobile App Screens</div>
+<div class="canvas-sub">iPhone 390 × 844 · Theme from uniregional_app (Poppins · Orange #F1841D · Teal #0096A4 · Background #F5F7FA)</div>
+
+<div class="grid">
+
+<!-- ================= 01 SPLASH ================= -->
+<div class="screen-wrap">
+  <div class="screen-label"><b>01</b>Splash</div>
+  <div class="phone" style="background: linear-gradient(160deg, #0096A4 0%, #005C66 100%);">
+    <div class="blob" style="width:260px;height:260px;background:rgba(241,132,29,0.35);top:-60px;right:-80px;"></div>
+    <div class="blob" style="width:220px;height:220px;background:rgba(255,255,255,0.18);bottom:80px;left:-90px;"></div>
+    <div class="status light"><span>9:41</span><span class="ind"><span class="sig"><i style="height:4px"></i><i style="height:6px"></i><i style="height:8px"></i><i style="height:11px"></i></span><i data-i="wifi" class="ic-16"></i><span class="bat"><i></i></span></span></div>
+    <div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;z-index:2;">
+      <div style="background:#fff;border-radius:28px;padding:30px 30px 24px;box-shadow:0 30px 60px -20px rgba(0,0,0,0.35);display:flex;flex-direction:column;align-items:center;gap:10px;">
+        <div class="logo" style="font-size:38px;"><span class="az">Uni</span><span class="app">Regional</span></div>
+        <div style="font-size:15px;font-weight:500;color:var(--n800);">Dein Tor zum Traumjob!</div>
+      </div>
+      <div style="color:rgba(255,255,255,0.9);font-size:14px;margin-top:34px;text-align:center;line-height:1.6;">Clever informieren<br>in deiner UniStadt!</div>
+      <div style="display:flex;gap:8px;margin-top:28px;">
+        <span style="width:10px;height:10px;border-radius:50%;background:var(--orange);"></span>
+        <span style="width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,0.5);"></span>
+        <span style="width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,0.3);"></span>
+      </div>
+    </div>
+    <div class="home-ind light" style="margin:0 auto 8px;"></div>
+  </div>
+</div>
+
+<!-- ================= 02 START ================= -->
+<div class="screen-wrap">
+  <div class="screen-label"><b>02</b>Startseite – Stadt wählen</div>
+  <div class="phone">
+    <div class="blob" style="width:220px;height:220px;background:rgba(0,150,164,0.22);top:120px;right:-60px;"></div>
+    <div class="blob" style="width:180px;height:180px;background:rgba(241,132,29,0.18);bottom:150px;left:-60px;"></div>
+    <div class="status"><span>9:41</span><span class="ind"><span class="sig"><i style="height:4px"></i><i style="height:6px"></i><i style="height:8px"></i><i style="height:11px"></i></span><i data-i="wifi" class="ic-16"></i><span class="bat"><i></i></span></span></div>
+    <div class="appbar"><div class="logo"><span class="az">Uni</span><span class="app">Regional</span></div></div>
+    <div class="scroll" style="padding:24px 20px 0;">
+      <div style="display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border-radius:999px;background:rgba(0,150,164,0.08);border:1px solid rgba(0,150,164,0.18);color:var(--teal);font-size:10px;font-weight:700;letter-spacing:2px;">
+        <span style="width:8px;height:8px;border-radius:50%;background:var(--orange);"></span>WILLKOMMEN
+      </div>
+      <div style="font-size:28px;font-weight:800;line-height:1.18;letter-spacing:-0.5px;margin-top:16px;">Finde deinen Traumjob mit <span style="color:var(--orange)">Uni</span><span style="color:var(--teal)">Regional</span></div>
+      <div style="width:72px;height:5px;border-radius:999px;background:linear-gradient(90deg,var(--orange),var(--teal));margin:18px 0;"></div>
+      <div style="font-size:13px;line-height:1.75;color:var(--n600);">Entdecke renommierte Unternehmen aus deiner Region mit attraktiven Praktikums-, Studien-, Fachkräfte- und Ausbildungsangeboten. Los geht's! 🚀</div>
+
+      <div style="margin-top:22px;background:rgba(255,255,255,0.95);border-radius:24px;border:1px solid rgba(0,150,164,0.12);box-shadow:var(--shadow-elev);overflow:hidden;position:relative;">
+        <div style="height:6px;background:linear-gradient(90deg,var(--teal),var(--orange));"></div>
+        <div style="padding:20px;display:flex;flex-direction:column;gap:16px;">
+          <div style="display:flex;gap:14px;align-items:center;">
+            <div style="width:52px;height:52px;border-radius:14px;background:linear-gradient(135deg,var(--teal),var(--teal-dark));color:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 10px 20px -6px rgba(0,150,164,0.55);flex-shrink:0;"><i data-i="location"></i></div>
+            <div><div style="font-size:16px;font-weight:700;line-height:1.3;">Clever informieren in deiner UniStadt!</div><div style="font-size:12px;color:var(--n500);margin-top:3px;">Wähle deine Stadt und entdecke die Unternehmen dort.</div></div>
+          </div>
+          <div class="input" style="height:56px;border-radius:14px;"><i data-i="search" class="lead"></i><span class="grow">Stadt auswählen (A–Z)</span><i data-i="chevron" class="trail"></i></div>
+          <div class="btn btn-primary" style="border-radius:14px;letter-spacing:1px;">SUCHE STARTEN <i data-i="arrow"></i></div>
+        </div>
+      </div>
+    </div>
+    <div class="nav"><div class="tabs">
+      <div class="tab on"><span class="pill"><i data-i="home" class="ic-20"></i></span>Start</div>
+      <div class="tab"><span class="pill"><i data-i="business" class="ic-20"></i></span>Unternehmen</div>
+      <div class="tab"><span class="pill"><i data-i="work" class="ic-20"></i></span>Jobs</div>
+      <div class="tab"><span class="pill"><i data-i="favB" class="ic-20"></i></span>Favoriten</div>
+      <div class="tab"><span class="pill"><i data-i="more" class="ic-20"></i></span>Mehr</div>
+    </div><div class="home-ind"></div></div>
+  </div>
+</div>
+
+<!-- ================= 03 UNTERNEHMEN LIST ================= -->
+<div class="screen-wrap">
+  <div class="screen-label"><b>03</b>Unternehmen – Liste</div>
+  <div class="phone">
+    <div class="teal-head">
+      <div class="status light"><span>9:41</span><span class="ind"><span class="sig"><i style="height:4px"></i><i style="height:6px"></i><i style="height:8px"></i><i style="height:11px"></i></span><i data-i="wifi" class="ic-16"></i><span class="bat"><i></i></span></span></div>
+      <div class="inner"><h1>Entdecke TOP-Unternehmen</h1><p>Lerne interessante Unternehmen kennen und entdecke vielfältige Karriere- und Jobmöglichkeiten.</p></div>
+    </div>
+    <div class="scroll">
+      <div class="search-card">
+        <div class="input"><i data-i="search" class="lead"></i><span class="grow">Unternehmen hier eingeben …</span></div>
+        <div class="input"><i data-i="location" class="lead ic-20"></i><span class="grow" style="color:var(--n900)">Leipzig</span><i data-i="chevron" class="trail ic-20"></i></div>
+      </div>
+      <div class="content">
+        <div class="overline">Nach Buchstabe filtern</div>
+        <div class="letters"><div class="key on">Alle</div><div class="key">A</div><div class="key">B</div><div class="key">C</div><div class="key">D</div><div class="key">E</div><div class="key">F</div><div class="key">G</div></div>
+        <div class="result-bar" style="justify-content:flex-end;"><span class="sort">A–Z <i data-i="chevron" class="ic-18"></i></span></div>
+        <div class="jcard">
+          <div class="head"><div class="clogo"><div class="mark" style="background:#0096A4">ML</div></div><div><div class="title">Müller Logistik GmbH</div></div><span class="fav on"><i data-i="favorite" class="ic-18"></i></span></div>
+          <div class="meta"><div class="m light"><i data-i="location" class="ic-18"></i>Leipzig</div></div>
+          <div class="foot" style="justify-content:space-between;"><div class="mini-act"><span><i data-i="phone" class="ic-16"></i>Anrufen</span><span><i data-i="email" class="ic-16"></i>E-Mail</span></div><div class="link">Profil ansehen <i data-i="arrow" class="ic-18"></i></div></div>
+        </div>
+        <div class="jcard">
+          <div class="head"><div class="clogo"><div class="mark" style="background:#F1841D">SW</div></div><div><div class="title">Stadtwerke Leipzig</div></div><span class="fav"><i data-i="favB" class="ic-18"></i></span></div>
+          <div class="meta"><div class="m light"><i data-i="location" class="ic-18"></i>Leipzig</div></div>
+          <div class="foot" style="justify-content:space-between;"><div class="mini-act"><span><i data-i="phone" class="ic-16"></i>Anrufen</span><span><i data-i="email" class="ic-16"></i>E-Mail</span></div><div class="link">Profil ansehen <i data-i="arrow" class="ic-18"></i></div></div>
+        </div>
+        <div class="jcard">
+          <div class="head"><div class="clogo"><div class="mark" style="background:#2D3748">TN</div></div><div><div class="title">TechNova Solutions</div></div><span class="fav on"><i data-i="favorite" class="ic-18"></i></span></div>
+          <div class="meta"><div class="m light"><i data-i="location" class="ic-18"></i>Leipzig</div></div>
+          <div class="foot" style="justify-content:space-between;"><div class="mini-act"><span><i data-i="phone" class="ic-16"></i>Anrufen</span><span><i data-i="email" class="ic-16"></i>E-Mail</span></div><div class="link">Profil ansehen <i data-i="arrow" class="ic-18"></i></div></div>
+        </div>
+        <div class="jcard">
+          <div class="head"><div class="clogo"><div class="mark" style="background:#A87B6F">AW</div></div><div><div class="title">Autohaus Weber</div></div><span class="fav"><i data-i="favB" class="ic-18"></i></span></div>
+          <div class="meta"><div class="m light"><i data-i="location" class="ic-18"></i>Leipzig</div></div>
+          <div class="foot" style="justify-content:space-between;"><div class="mini-act"><span><i data-i="phone" class="ic-16"></i>Anrufen</span><span><i data-i="email" class="ic-16"></i>E-Mail</span></div><div class="link">Profil ansehen <i data-i="arrow" class="ic-18"></i></div></div>
+        </div>
+      </div>
+    </div>
+    <div class="nav"><div class="tabs">
+      <div class="tab"><span class="pill"><i data-i="home" class="ic-20"></i></span>Start</div>
+      <div class="tab on"><span class="pill"><i data-i="business" class="ic-20"></i></span>Unternehmen</div>
+      <div class="tab"><span class="pill"><i data-i="work" class="ic-20"></i></span>Jobs</div>
+      <div class="tab"><span class="pill"><i data-i="favB" class="ic-20"></i></span>Favoriten</div>
+      <div class="tab"><span class="pill"><i data-i="more" class="ic-20"></i></span>Mehr</div>
+    </div><div class="home-ind"></div></div>
+  </div>
+</div>
+
+<!-- ================= 04 UNTERNEHMEN DETAIL ================= -->
+<div class="screen-wrap">
+  <div class="screen-label"><b>04</b>Unternehmen – Detail (komplett, scrollbar)</div>
+  <div class="phone long">
+    <div class="teal-head">
+      <div class="status light"><span>9:41</span><span class="ind"><span class="sig"><i style="height:4px"></i><i style="height:6px"></i><i style="height:8px"></i><i style="height:11px"></i></span><i data-i="wifi" class="ic-16"></i><span class="bat"><i></i></span></span></div>
+      <div class="inner head-row" style="text-align:left;padding:6px 16px 70px;"><span class="back"><i data-i="back" class="ic-18"></i>Zurück</span><span class="fav glass"><i data-i="favB" class="ic-20"></i></span></div>
+    </div>
+    <div class="scroll">
+      <div class="detail-card">
+        <div style="display:flex;gap:14px;align-items:center;">
+          <div class="clogo" style="width:72px;height:72px;box-shadow:0 4px 15px rgba(0,0,0,0.1);border:0;border-radius:10px;"><div class="mark" style="background:#0096A4;width:54px;height:54px;font-size:18px;">ML</div></div>
+          <div style="flex:1;min-width:0;"><h2>Müller Logistik GmbH</h2>
+            <div style="display:flex;gap:5px;align-items:flex-start;margin-top:6px;font-size:13px;font-weight:500;line-height:1.4;color:var(--n700);"><i data-i="location" class="ic-16" style="color:var(--teal);flex-shrink:0;"></i><span>Hauptstraße 12, 04109 Leipzig</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="content" style="padding-top:0;padding-bottom:28px;">
+        <div class="sec">Kontakt</div>
+        <div class="card" style="padding:6px 16px;">
+          <div class="crow"><div class="tile"><i data-i="email" class="ic-20"></i></div><div><div class="lbl">E-Mail</div><div class="val">ausbildung@mueller-logistik.de</div></div></div>
+          <div class="crow"><div class="tile"><i data-i="phone" class="ic-20"></i></div><div><div class="lbl">Telefon</div><div class="val">0341 123 456 78</div></div></div>
+          <div class="crow"><div class="tile"><i data-i="phone" class="ic-20"></i></div><div><div class="lbl">Mobil</div><div class="val">0171 234 56 78</div></div></div>
+          <div class="crow"><div class="tile"><i data-i="web" class="ic-20"></i></div><div><div class="lbl">Website</div><div class="val">www.mueller-logistik.de</div></div></div>
+          <div class="crow"><div class="tile"><i data-i="location" class="ic-20"></i></div><div><div class="lbl">Adresse</div><div class="val">Hauptstraße 12, 04109 Leipzig</div></div></div>
+        </div>
+
+        <div class="sec">Über uns</div>
+        <div class="prose">
+          <p>Als familiengeführtes Logistikunternehmen bewegen wir seit über 30 Jahren Waren in ganz Mitteldeutschland. Mit 250 Mitarbeitenden an drei Standorten sind wir einer der größten Ausbildungsbetriebe der Region.</p>
+          <h4 style="margin-top:0">Was dich bei uns erwartet</h4>
+          <ul><li>Moderne Lagerprozesse und Disposition</li><li>Persönliche Betreuung durch Ausbilder/-innen</li><li>Sehr gute Übernahmechancen</li></ul>
+        </div>
+
+        <div class="sec">Videos <small>2 Videos</small></div>
+        <div class="hscroll">
+          <div class="video" style="width:300px"><div class="ph"></div><div class="ttl">Ein Tag bei Müller Logistik</div><div class="play"><i data-i="play"></i></div><div class="cap"><span>▶ YouTube</span><span>2:45</span></div></div>
+          <div class="video" style="width:300px"><div class="ph"></div><div class="ttl">Ausbildung bei uns</div><div class="play"><i data-i="play"></i></div><div class="cap"><span>▶ YouTube</span><span>1:30</span></div></div>
+        </div>
+
+        <div class="sec">Galerie <small>7 Bilder</small></div>
+        <div class="gallery">
+          <div class="photo big p1"><i data-i="image" class="ic-20"></i></div>
+          <div class="photo p2"><i data-i="image" class="ic-20"></i></div>
+          <div class="photo p3"><i data-i="image" class="ic-20"></i></div>
+          <div class="photo p4"><i data-i="image" class="ic-20"></i></div>
+          <div class="photo p5"><i data-i="image" class="ic-20"></i><div class="more">+3</div></div>
+        </div>
+
+        <div class="sec">Dokumente <small>3 Dateien</small></div>
+        <div class="docs">
+          <div class="doc"><span class="ft pdf"><i data-i="pdf" class="ic-20"></i></span><div class="nm">Ausbildungsbroschüre_2027.pdf<small>PDF</small></div><span class="dl"><i data-i="download" class="ic-18"></i></span></div>
+          <div class="doc"><span class="ft pdf"><i data-i="pdf" class="ic-20"></i></span><div class="nm">Unternehmensprofil.pdf<small>PDF</small></div><span class="dl"><i data-i="download" class="ic-18"></i></span></div>
+          <div class="doc"><span class="ft word"><i data-i="document" class="ic-20"></i></span><div class="nm">Bewerbungstipps.docx<small>Word</small></div><span class="dl"><i data-i="download" class="ic-18"></i></span></div>
+        </div>
+
+
+        <div class="sec" style="font-size:19px;font-weight:800;color:var(--n900);">Offene Stellen</div>
+        <div class="jcard">
+          <div class="head"><div><span class="chip chip-neutral">Ausbildung</span><div class="title">Fachkraft für Lagerlogistik</div></div><span class="fav"><i data-i="favB" class="ic-18"></i></span></div>
+          <div class="meta"><div class="m light"><i data-i="location" class="ic-18"></i>Leipzig</div></div>
+          <div class="foot" style="justify-content:space-between;"><div class="mini-act"><span><i data-i="phone" class="ic-16"></i>Anrufen</span><span><i data-i="email" class="ic-16"></i>E-Mail</span></div><div class="link">Details <i data-i="arrow" class="ic-18"></i></div></div>
+        </div>
+        <div class="jcard" style="margin-bottom:0;">
+          <div class="head"><div><span class="chip chip-neutral">Ausbildung</span><div class="title">Kaufmann/-frau für Büromanagement</div></div><span class="fav on"><i data-i="favorite" class="ic-18"></i></span></div>
+          <div class="meta"><div class="m light"><i data-i="location" class="ic-18"></i>Leipzig, Halle</div></div>
+          <div class="foot" style="justify-content:space-between;"><div class="mini-act"><span><i data-i="phone" class="ic-16"></i>Anrufen</span><span><i data-i="email" class="ic-16"></i>E-Mail</span></div><div class="link">Details <i data-i="arrow" class="ic-18"></i></div></div>
+        </div>
+      </div>
+    </div>
+    <div class="nav"><div class="tabs">
+      <div class="tab"><span class="pill"><i data-i="home" class="ic-20"></i></span>Start</div>
+      <div class="tab on"><span class="pill"><i data-i="business" class="ic-20"></i></span>Unternehmen</div>
+      <div class="tab"><span class="pill"><i data-i="work" class="ic-20"></i></span>Jobs</div>
+      <div class="tab"><span class="pill"><i data-i="favB" class="ic-20"></i></span>Favoriten</div>
+      <div class="tab"><span class="pill"><i data-i="more" class="ic-20"></i></span>Mehr</div>
+    </div><div class="home-ind"></div></div>
+  </div>
+</div>
+
+<!-- ================= 05 JOBS LIST ================= -->
+<div class="screen-wrap">
+  <div class="screen-label"><b>05</b>Jobs – Liste</div>
+  <div class="phone">
+    <div class="teal-head">
+      <div class="status light"><span>9:41</span><span class="ind"><span class="sig"><i style="height:4px"></i><i style="height:6px"></i><i style="height:8px"></i><i style="height:11px"></i></span><i data-i="wifi" class="ic-16"></i><span class="bat"><i></i></span></span></div>
+      <div class="inner"><h1>Finde deinen Traumjob!</h1><p>Entdecke attraktive Stellenangebote und vielfältige Karrieremöglichkeiten.</p></div>
+    </div>
+    <div class="scroll">
+      <div class="search-card">
+        <div class="input"><i data-i="search" class="lead"></i><span class="grow">Jobtitel oder Stichwort …</span></div>
+        <div class="input"><i data-i="location" class="lead ic-20"></i><span class="grow">Stadt auswählen</span><i data-i="chevron" class="trail ic-20"></i></div>
+      </div>
+      <div class="content">
+        <div class="result-bar" style="margin-top:4px;justify-content:flex-end;"><span class="sort">Neueste <i data-i="chevron" class="ic-18"></i></span></div>
+        <div class="jcard">
+          <div class="head"><div class="clogo"><div class="mark" style="background:#0096A4">ML</div></div><div><span class="chip chip-teal">Ausbildung</span><div class="title">Kaufmann/-frau für Büromanagement</div></div><span class="fav on"><i data-i="favorite" class="ic-18"></i></span></div>
+          <div class="meta"><div class="m"><i data-i="business" class="ic-18"></i>Müller Logistik GmbH</div><div class="m light"><i data-i="location" class="ic-18"></i>Leipzig, Halle</div></div>
+          <div class="foot" style="justify-content:space-between;"><div class="mini-act"><span><i data-i="phone" class="ic-16"></i>Anrufen</span><span><i data-i="email" class="ic-16"></i>E-Mail</span></div><div class="link">Details <i data-i="arrow" class="ic-18"></i></div></div>
+        </div>
+        <div class="jcard">
+          <div class="head"><div class="clogo"><div class="mark" style="background:#F1841D">SW</div></div><div><span class="chip chip-teal">Duales Studium</span><div class="title">Elektrotechnik (B.Eng.)</div></div><span class="fav"><i data-i="favB" class="ic-18"></i></span></div>
+          <div class="meta"><div class="m"><i data-i="business" class="ic-18"></i>Stadtwerke Leipzig</div><div class="m light"><i data-i="location" class="ic-18"></i>Leipzig</div></div>
+          <div class="foot" style="justify-content:space-between;"><div class="mini-act"><span><i data-i="phone" class="ic-16"></i>Anrufen</span><span><i data-i="email" class="ic-16"></i>E-Mail</span></div><div class="link">Details <i data-i="arrow" class="ic-18"></i></div></div>
+        </div>
+      </div>
+    </div>
+    <div class="nav"><div class="tabs">
+      <div class="tab"><span class="pill"><i data-i="home" class="ic-20"></i></span>Start</div>
+      <div class="tab"><span class="pill"><i data-i="business" class="ic-20"></i></span>Unternehmen</div>
+      <div class="tab on"><span class="pill"><i data-i="work" class="ic-20"></i></span>Jobs</div>
+      <div class="tab"><span class="pill"><i data-i="favB" class="ic-20"></i></span>Favoriten</div>
+      <div class="tab"><span class="pill"><i data-i="more" class="ic-20"></i></span>Mehr</div>
+    </div><div class="home-ind"></div></div>
+  </div>
+</div>
+
+<!-- ================= 06 JOB DETAIL ================= -->
+<div class="screen-wrap">
+  <div class="screen-label"><b>06</b>Job – Detail (komplett, scrollbar)</div>
+  <div class="phone long">
+    <div class="teal-head">
+      <div class="status light"><span>9:41</span><span class="ind"><span class="sig"><i style="height:4px"></i><i style="height:6px"></i><i style="height:8px"></i><i style="height:11px"></i></span><i data-i="wifi" class="ic-16"></i><span class="bat"><i></i></span></span></div>
+      <div class="inner head-row" style="text-align:left;padding:6px 16px 70px;"><span class="back"><i data-i="back" class="ic-18"></i>Zurück</span><span class="fav glass on"><i data-i="favorite" class="ic-20"></i></span></div>
+    </div>
+    <div class="scroll">
+      <div class="detail-card">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;">
+          <div style="display:flex;gap:6px;flex-wrap:wrap;"><span class="chip chip-teal">Ausbildung</span><span class="chip chip-teal">Vollzeit</span></div>
+          <div class="clogo" style="width:52px;height:52px;margin-top:-4px;"><div class="mark" style="background:#0096A4;width:38px;height:38px;font-size:13px;">ML</div></div>
+        </div>
+        <h2 style="margin-top:4px;">Kaufmann/-frau für Büromanagement</h2>
+        <div style="display:flex;align-items:center;gap:6px;color:var(--teal);font-weight:600;font-size:14px;margin-top:6px;"><i data-i="business" class="ic-18"></i>Müller Logistik GmbH</div>
+        <div style="margin-top:12px;">
+          <div class="crow"><div class="tile grey"><i data-i="location" class="ic-18"></i></div><div><div class="lbl" style="text-transform:none;font-size:11px;">Adresse</div><div class="val">Hauptstraße 12, 04109 Leipzig</div></div></div>
+        </div>
+      </div>
+      <div class="content" style="padding-top:0;padding-bottom:24px;">
+        <div class="sec">Kontakt</div>
+        <div class="card" style="padding:6px 16px;">
+          <div class="crow"><div class="tile"><i data-i="email" class="ic-20"></i></div><div><div class="lbl">E-Mail</div><div class="val">bewerbung@mueller-logistik.de</div></div></div>
+          <div class="crow"><div class="tile"><i data-i="phone" class="ic-20"></i></div><div><div class="lbl">Telefon</div><div class="val">0341 123 456 78</div></div></div>
+          <div class="crow"><div class="tile"><i data-i="web" class="ic-20"></i></div><div><div class="lbl">Website</div><div class="val">www.mueller-logistik.de</div></div></div>
+        </div>
+
+        <div class="sec">Beschreibung</div>
+        <div class="prose">
+          <p>Du organisierst gerne und hast Spaß am Umgang mit Menschen? Dann starte deine Ausbildung in unserem Team in Leipzig.</p>
+          <h4 style="margin-top:0">Deine Aufgaben</h4>
+          <ul><li>Organisation des Büroalltags</li><li>Kommunikation mit Kunden und Partnern</li><li>Unterstützung in Buchhaltung und Personal</li></ul>
+          <h4>Dein Profil</h4>
+          <ul><li>Guter Realschulabschluss oder Abitur</li><li>Sicherer Umgang mit MS Office</li></ul>
+          <h4>Wir bieten</h4>
+          <ul><li>Übernahmegarantie bei guten Leistungen</li><li>Moderne Arbeitsplätze &amp; Team-Events</li></ul>
+        </div>
+
+
+        <div class="sec">Galerie <small>4 Bilder</small></div>
+        <div class="gallery">
+          <div class="photo p2"><i data-i="image" class="ic-20"></i></div>
+          <div class="photo p1"><i data-i="image" class="ic-20"></i></div>
+          <div class="photo p4"><i data-i="image" class="ic-20"></i></div>
+          <div class="photo p3"><i data-i="image" class="ic-20"></i></div>
+        </div>
+
+        <div class="sec">Dokumente <small>2 Dateien</small></div>
+        <div class="docs">
+          <div class="doc"><span class="ft pdf"><i data-i="pdf" class="ic-20"></i></span><div class="nm">Stellenausschreibung_Bueromanagement.pdf<small>PDF</small></div><span class="dl"><i data-i="download" class="ic-18"></i></span></div>
+          <div class="doc"><span class="ft word"><i data-i="document" class="ic-20"></i></span><div class="nm">Ausbildungsplan.docx<small>Word</small></div><span class="dl"><i data-i="download" class="ic-18"></i></span></div>
+        </div>
+
+
+        <div class="sec" data-en="Company">Unternehmen</div>
+        <div class="mini-company">
+          <div class="clogo" style="width:48px;height:48px;"><div class="mark" style="background:#0096A4;width:34px;height:34px;font-size:12px;">ML</div></div>
+          <div style="flex:1;"><div style="font-size:15px;font-weight:700;">Müller Logistik GmbH</div><div style="font-size:12px;color:var(--n500);margin-top:2px;">Leipzig</div></div>
+          <div class="link" style="font-size:13px;">Profil <i data-i="arrow" class="ic-18"></i></div>
+        </div>
+      </div>
+    </div>
+    <div class="action-bar">
+      <div class="btns">
+        <div class="btn btn-primary" style="flex:1;font-size:15px;">Jetzt bewerben <i data-i="arrow" class="ic-20"></i></div>
+      </div>
+      <div class="home-ind"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ================= 09 MEHR ================= -->
+<div class="screen-wrap">
+  <div class="screen-label"><b>07</b>Mehr – Menü</div>
+  <div class="phone">
+    <div class="status"><span>9:41</span><span class="ind"><span class="sig"><i style="height:4px"></i><i style="height:6px"></i><i style="height:8px"></i><i style="height:11px"></i></span><i data-i="wifi" class="ic-16"></i><span class="bat"><i></i></span></span></div>
+    <div class="scroll" style="padding:12px 16px 0;">
+      <div style="font-size:26px;font-weight:800;letter-spacing:-0.3px;padding:0 4px;">Mehr</div>
+      <div style="margin-top:16px;border-radius:20px;padding:20px;background:linear-gradient(135deg,var(--teal),var(--teal-dark));color:#fff;position:relative;overflow:hidden;">
+        <div class="blob" style="width:160px;height:160px;background:rgba(241,132,29,0.45);right:-50px;top:-50px;"></div>
+        <div style="position:relative;"><div style="font-size:16px;font-weight:700;">Du bist ein Unternehmen?</div>
+        <div style="font-size:12.5px;opacity:.88;margin-top:4px;line-height:1.55;">Präsentiere dich auf UniRegional und finde passende Azubis in deiner Stadt.</div>
+        <div style="display:inline-flex;align-items:center;gap:6px;margin-top:14px;background:var(--orange);padding:9px 14px;border-radius:8px;font-size:13px;font-weight:600;">Preise ansehen <i data-i="arrow" class="ic-16"></i></div></div>
+      </div>
+      <div class="card" style="margin-top:16px;">
+        <div class="menu-item"><span class="tile"><i data-i="chat" class="ic-20"></i></span><span class="grow">Kontakt</span><i data-i="chevron" class="chev ic-20"></i></div>
+        <div class="menu-item"><span class="tile"><i data-i="money" class="ic-20"></i></span><span class="grow">Preise</span><i data-i="chevron" class="chev ic-20"></i></div>
+        <div class="menu-item"><span class="tile"><i data-i="document" class="ic-20"></i></span><span class="grow">Datenschutz &amp; AGB</span><i data-i="chevron" class="chev ic-20"></i></div>
+        <div class="menu-item"><span class="tile"><i data-i="business" class="ic-20"></i></span><span class="grow">Impressum</span><i data-i="chevron" class="chev ic-20"></i></div>
+      </div>
+      <div style="text-align:center;margin-top:28px;"><div class="logo" style="font-size:18px;"><span class="az">Uni</span><span class="app">Regional</span></div><div style="font-size:11px;color:var(--n400);margin-top:8px;">UniRegional | Alle Rechte vorbehalten.</div></div>
+    </div>
+    <div class="nav"><div class="tabs">
+      <div class="tab"><span class="pill"><i data-i="home" class="ic-20"></i></span>Start</div>
+      <div class="tab"><span class="pill"><i data-i="business" class="ic-20"></i></span>Unternehmen</div>
+      <div class="tab"><span class="pill"><i data-i="work" class="ic-20"></i></span>Jobs</div>
+      <div class="tab"><span class="pill"><i data-i="favB" class="ic-20"></i></span>Favoriten</div>
+      <div class="tab on"><span class="pill"><i data-i="more" class="ic-20"></i></span>Mehr</div>
+    </div><div class="home-ind"></div></div>
+  </div>
+</div>
+
+<!-- ================= 10 FAVORITEN JOBS ================= -->
+<div class="screen-wrap">
+  <div class="screen-label"><b>08</b>Favoriten – Jobs</div>
+  <div class="phone">
+    <div class="teal-head">
+      <div class="status light"><span>9:41</span><span class="ind"><span class="sig"><i style="height:4px"></i><i style="height:6px"></i><i style="height:8px"></i><i style="height:11px"></i></span><i data-i="wifi" class="ic-16"></i><span class="bat"><i></i></span></span></div>
+      <div class="inner"><h1>Meine Favoriten</h1><p>Deine gespeicherten Jobs und Unternehmen an einem Ort.</p></div>
+    </div>
+    <div class="scroll">
+      <div class="seg"><div class="on"><i data-i="work" class="ic-18"></i>Jobs</div><div><i data-i="business" class="ic-18"></i>Unternehmen</div></div>
+      <div class="content">
+        <div class="result-bar" style="margin-top:2px;justify-content:flex-end;"><span class="sort">Zuletzt <i data-i="chevron" class="ic-18"></i></span></div>
+        <div class="jcard">
+          <div class="head"><div class="clogo"><div class="mark" style="background:#0096A4">ML</div></div><div><span class="chip chip-teal">Ausbildung</span><div class="title">Kaufmann/-frau für Büromanagement</div></div><span class="fav on"><i data-i="favorite" class="ic-18"></i></span></div>
+          <div class="meta"><div class="m"><i data-i="business" class="ic-18"></i>Müller Logistik GmbH</div><div class="m light"><i data-i="location" class="ic-18"></i>Leipzig, Halle</div></div>
+          <div class="foot" style="justify-content:space-between;"><div class="mini-act"><span><i data-i="phone" class="ic-16"></i>Anrufen</span><span><i data-i="email" class="ic-16"></i>E-Mail</span></div><div class="link">Details <i data-i="arrow" class="ic-18"></i></div></div>
+        </div>
+        <div class="jcard">
+          <div class="head"><div class="clogo"><div class="mark" style="background:#2D3748">TN</div></div><div><span class="chip chip-teal">Praktikum</span><div class="title">Fachinformatiker/-in Anwendungsentwicklung</div></div><span class="fav on"><i data-i="favorite" class="ic-18"></i></span></div>
+          <div class="meta"><div class="m"><i data-i="business" class="ic-18"></i>TechNova Solutions</div><div class="m light"><i data-i="location" class="ic-18"></i>Leipzig</div></div>
+          <div class="foot" style="justify-content:space-between;"><div class="mini-act"><span><i data-i="phone" class="ic-16"></i>Anrufen</span><span><i data-i="email" class="ic-16"></i>E-Mail</span></div><div class="link">Details <i data-i="arrow" class="ic-18"></i></div></div>
+        </div>
+        <div class="jcard">
+          <div class="head"><div class="clogo"><div class="mark" style="background:#F1841D">SW</div></div><div><span class="chip chip-teal">Duales Studium</span><div class="title">Elektrotechnik (B.Eng.)</div></div><span class="fav on"><i data-i="favorite" class="ic-18"></i></span></div>
+          <div class="meta"><div class="m"><i data-i="business" class="ic-18"></i>Stadtwerke Leipzig</div><div class="m light"><i data-i="location" class="ic-18"></i>Leipzig</div></div>
+          <div class="foot" style="justify-content:space-between;"><div class="mini-act"><span><i data-i="phone" class="ic-16"></i>Anrufen</span><span><i data-i="email" class="ic-16"></i>E-Mail</span></div><div class="link">Details <i data-i="arrow" class="ic-18"></i></div></div>
+        </div>
+      </div>
+    </div>
+    <div class="nav"><div class="tabs">
+      <div class="tab"><span class="pill"><i data-i="home" class="ic-20"></i></span>Start</div>
+      <div class="tab"><span class="pill"><i data-i="business" class="ic-20"></i></span>Unternehmen</div>
+      <div class="tab"><span class="pill"><i data-i="work" class="ic-20"></i></span>Jobs</div>
+      <div class="tab on"><span class="pill"><i data-i="favorite" class="ic-20"></i></span>Favoriten</div>
+      <div class="tab"><span class="pill"><i data-i="more" class="ic-20"></i></span>Mehr</div>
+    </div><div class="home-ind"></div></div>
+  </div>
+</div>
+
+<!-- ================= 11 FAVORITEN UNTERNEHMEN ================= -->
+<div class="screen-wrap">
+  <div class="screen-label"><b>09</b>Favoriten – Unternehmen</div>
+  <div class="phone">
+    <div class="teal-head">
+      <div class="status light"><span>9:41</span><span class="ind"><span class="sig"><i style="height:4px"></i><i style="height:6px"></i><i style="height:8px"></i><i style="height:11px"></i></span><i data-i="wifi" class="ic-16"></i><span class="bat"><i></i></span></span></div>
+      <div class="inner"><h1>Meine Favoriten</h1><p>Deine gespeicherten Jobs und Unternehmen an einem Ort.</p></div>
+    </div>
+    <div class="scroll">
+      <div class="seg"><div><i data-i="work" class="ic-18"></i>Jobs</div><div class="on"><i data-i="business" class="ic-18"></i>Unternehmen</div></div>
+      <div class="content">
+        <div class="result-bar" style="margin-top:2px;justify-content:flex-end;"><span class="sort">A–Z <i data-i="chevron" class="ic-18"></i></span></div>
+        <div class="jcard">
+          <div class="head"><div class="clogo"><div class="mark" style="background:#0096A4">ML</div></div><div><div class="title">Müller Logistik GmbH</div></div><span class="fav on"><i data-i="favorite" class="ic-18"></i></span></div>
+          <div class="meta"><div class="m light"><i data-i="location" class="ic-18"></i>Leipzig</div></div>
+          <div class="foot" style="justify-content:space-between;"><div class="mini-act"><span><i data-i="phone" class="ic-16"></i>Anrufen</span><span><i data-i="email" class="ic-16"></i>E-Mail</span></div><div class="link">Profil ansehen <i data-i="arrow" class="ic-18"></i></div></div>
+        </div>
+        <div class="jcard">
+          <div class="head"><div class="clogo"><div class="mark" style="background:#2D3748">TN</div></div><div><div class="title">TechNova Solutions</div></div><span class="fav on"><i data-i="favorite" class="ic-18"></i></span></div>
+          <div class="meta"><div class="m light"><i data-i="location" class="ic-18"></i>Leipzig</div></div>
+          <div class="foot" style="justify-content:space-between;"><div class="mini-act"><span><i data-i="phone" class="ic-16"></i>Anrufen</span><span><i data-i="email" class="ic-16"></i>E-Mail</span></div><div class="link">Profil ansehen <i data-i="arrow" class="ic-18"></i></div></div>
+        </div>
+        <div class="tip">
+          <span class="fav on" style="box-shadow:none;background:#FFF4EA;"><i data-i="favorite" class="ic-18"></i></span>
+          <div class="t">Tippe auf das Herz bei einem Unternehmen,<br>um es hier zu speichern.</div>
+          <div class="btn btn-outline" style="height:40px;padding:0 16px;font-size:13px;border-radius:8px;">Unternehmen entdecken <i data-i="arrow" class="ic-16"></i></div>
+        </div>
+      </div>
+    </div>
+    <div class="nav"><div class="tabs">
+      <div class="tab"><span class="pill"><i data-i="home" class="ic-20"></i></span>Start</div>
+      <div class="tab"><span class="pill"><i data-i="business" class="ic-20"></i></span>Unternehmen</div>
+      <div class="tab"><span class="pill"><i data-i="work" class="ic-20"></i></span>Jobs</div>
+      <div class="tab on"><span class="pill"><i data-i="favorite" class="ic-20"></i></span>Favoriten</div>
+      <div class="tab"><span class="pill"><i data-i="more" class="ic-20"></i></span>Mehr</div>
+    </div><div class="home-ind"></div></div>
+  </div>
+</div>
+
+<!-- ================= 12 WILLKOMMEN – ROLLE WÄHLEN ================= -->
+<div class="screen-wrap">
+  <div class="screen-label"><b>10</b>Willkommen – Rolle wählen</div>
+  <div class="phone" style="background: linear-gradient(160deg, #0096A4 0%, #005C66 100%);">
+    <div class="blob" style="width:260px;height:260px;background:rgba(241,132,29,0.35);top:-60px;right:-80px;"></div>
+    <div class="blob" style="width:220px;height:220px;background:rgba(255,255,255,0.18);top:330px;left:-90px;"></div>
+    <div class="status light"><span>9:41</span><span class="ind"><span class="sig"><i style="height:4px"></i><i style="height:6px"></i><i style="height:8px"></i><i style="height:11px"></i></span><i data-i="wifi" class="ic-16"></i><span class="bat"><i></i></span></span></div>
+    <div style="flex:1;display:flex;flex-direction:column;padding:40px 20px 0;position:relative;z-index:2;">
+      <div style="align-self:center;background:#fff;border-radius:22px;padding:18px 22px 14px;display:flex;flex-direction:column;align-items:center;gap:6px;box-shadow:0 20px 40px -16px rgba(0,0,0,0.35);">
+        <div class="logo" style="font-size:30px;"><span class="az">Uni</span><span class="app">Regional</span></div>
+        <div style="font-size:13px;font-weight:500;color:var(--n800);">Dein Tor zum Traumjob!</div>
+      </div>
+      <div style="margin:auto 0;background:#fff;border-radius:28px;padding:30px 24px 24px;display:flex;flex-direction:column;align-items:center;text-align:center;box-shadow:0 24px 50px -18px rgba(0,0,0,0.45);">
+        <div style="width:96px;height:96px;border-radius:50%;background:linear-gradient(135deg,var(--orange),var(--orange-dark));color:#fff;display:flex;align-items:center;justify-content:center;box-shadow:var(--glow-orange);"><span style="display:flex;transform:scale(1.9);"><i data-i="search"></i></span></div>
+        <div style="font-size:24px;font-weight:800;letter-spacing:-0.3px;margin-top:20px;">Weiter als Nutzer</div>
+        <div style="font-size:14px;color:var(--n500);margin-top:8px;line-height:1.5;">Jobs und Unternehmen in deiner Stadt entdecken</div>
+        <div class="btn btn-primary" style="width:100%;margin-top:22px;">Jetzt entdecken <i data-i="arrow" class="ic-20"></i></div>
+      </div>
+      <div style="display:flex;align-items:center;justify-content:center;gap:6px;color:rgba(255,255,255,0.8);font-size:13px;margin-bottom:26px;"><i data-i="person" class="ic-18"></i><span>Du bist Arbeitgeber?</span><span style="color:#fff;font-weight:700;text-decoration:underline;">Hier anmelden</span></div>
+    </div>
+    <div class="home-ind light" style="margin:0 auto 8px;"></div>
+  </div>
+</div>
+
+<!-- ================= 13 ARBEITGEBER – LOGIN ================= -->
+<div class="screen-wrap">
+  <div class="screen-label"><b>11</b>Arbeitgeber – Login</div>
+  <div class="phone">
+    <div class="teal-head">
+      <div class="status light"><span>9:41</span><span class="ind"><span class="sig"><i style="height:4px"></i><i style="height:6px"></i><i style="height:8px"></i><i style="height:11px"></i></span><i data-i="wifi" class="ic-16"></i><span class="bat"><i></i></span></span></div>
+      <div class="inner head-row" style="text-align:left;padding:6px 16px 0;"><span class="back"><i data-i="back" class="ic-18"></i>Zurück</span></div>
+      <div class="inner" style="padding:22px 24px 76px;"><div style="display:inline-flex;background:#fff;border-radius:14px;padding:10px 14px;"><div class="logo" style="font-size:22px;"><span class="az">Uni</span><span class="app">Regional</span></div></div><h1 style="margin-top:16px;">Arbeitgeber-Login</h1><p>Melde dich an, um deine Unternehmen und Jobs zu verwalten.</p></div>
+    </div>
+    <div class="scroll">
+      <div class="detail-card" style="margin-top:-52px;padding:20px;">
+        <div class="field"><label>E-Mail</label><div class="input" style="background:#fff;color:var(--n900);"><i data-i="email" class="lead ic-20"></i><span class="grow">max.krueger@mueller-logistik.de</span></div></div>
+        <div class="field"><label>Passwort</label><div class="input" style="background:#fff;color:var(--n900);"><i data-i="lock" class="lead ic-20"></i><span class="grow">••••••••••</span><i data-i="visibility" class="trail ic-20"></i></div></div>
+        <div style="display:flex;justify-content:space-between;align-items:center;font-size:13px;margin:4px 0 18px;"><span style="display:flex;align-items:center;gap:8px;color:var(--n600);"><span style="width:20px;height:20px;border-radius:5px;background:var(--orange);color:#fff;display:flex;align-items:center;justify-content:center;"><i data-i="check" class="ic-16"></i></span>Angemeldet bleiben</span><span style="color:var(--teal);font-weight:700;">Passwort vergessen?</span></div>
+        <div class="btn btn-primary">Anmelden <i data-i="arrow" class="ic-20"></i></div>
+      </div>
+      <div style="text-align:center;margin-top:22px;font-size:13px;color:var(--n600);">Kein Arbeitgeber? <span style="color:var(--teal);font-weight:700;">Weiter als Nutzer</span></div>
+    </div>
+    <div class="home-ind" style="margin:0 auto 8px;"></div>
+  </div>
+</div>
+
+<!-- ================= 14 ARBEITGEBER – DASHBOARD ================= -->
+<div class="screen-wrap">
+  <div class="screen-label"><b>12</b>Arbeitgeber – Dashboard</div>
+  <div class="phone">
+    <div class="teal-head">
+      <div class="status light"><span>9:41</span><span class="ind"><span class="sig"><i style="height:4px"></i><i style="height:6px"></i><i style="height:8px"></i><i style="height:11px"></i></span><i data-i="wifi" class="ic-16"></i><span class="bat"><i></i></span></span></div>
+      <div class="inner" style="text-align:left;padding:8px 20px 28px;display:flex;align-items:center;gap:12px;">
+        <div class="clogo" style="width:48px;height:48px;border:0;border-radius:10px;flex-shrink:0;"><div class="mark" style="background:#0096A4;width:34px;height:34px;font-size:13px;">ML</div></div>
+        <div style="flex:1;min-width:0;"><div style="font-size:13px;opacity:.85;">Willkommen zurück,</div><div style="font-size:20px;font-weight:800;">Müller Logistik GmbH</div></div>
+        <span class="fav glass" style="width:42px;height:42px;"><i data-i="logout" class="ic-20"></i></span>
+      </div>
+    </div>
+    <div class="scroll">
+      <div class="content" style="padding-bottom:24px;">
+        <div class="sec" style="margin-top:8px;">Verwaltung</div>
+        <div class="card">
+          <div class="menu-item"><span class="tile" style="background:var(--teal-tint);color:var(--teal);"><i data-i="business" class="ic-20"></i></span><span class="grow">Mein Unternehmen<div style="font-size:12px;font-weight:500;color:var(--n500);margin-top:1px;">Unternehmensprofil bearbeiten</div></span><span style="display:flex;color:var(--teal);"><i data-i="edit" class="ic-20"></i></span></div>
+          <div class="menu-item"><span class="tile" style="background:#FFF4EA;color:var(--orange);"><i data-i="work" class="ic-20"></i></span><span class="grow">Jobs verwalten<div style="font-size:12px;font-weight:500;color:var(--n500);margin-top:1px;">Stellenanzeigen pflegen</div></span><i data-i="chevR" class="ic-20" style="color:var(--n400)"></i></div>
+          <div class="menu-item"><span class="tile" style="background:#EBF8FF;color:#2B6CB0;"><i data-i="person" class="ic-20"></i></span><span class="grow">Mein Profil<div style="font-size:12px;font-weight:500;color:var(--n500);margin-top:1px;">E-Mail und Passwort</div></span><i data-i="chevR" class="ic-20" style="color:var(--n400)"></i></div>
+        </div>
+      </div>
+    </div>
+    <div class="nav"><div class="tabs" style="justify-content:space-around;">
+      <div class="tab on"><span class="pill"><i data-i="dashboard" class="ic-20"></i></span>Dashboard</div>
+      <div class="tab"><span class="pill"><i data-i="business" class="ic-20"></i></span>Unternehmen</div>
+      <div class="tab"><span class="pill"><i data-i="work" class="ic-20"></i></span>Jobs</div>
+      <div class="tab"><span class="pill"><i data-i="more" class="ic-20"></i></span>Mehr</div>
+    </div><div class="home-ind"></div></div>
+  </div>
+</div>
+
+<!-- ================= 16 UNTERNEHMEN BEARBEITEN (FORMULAR, SCROLLBAR) ================= -->
+<div class="screen-wrap">
+  <div class="screen-label"><b>13</b>Unternehmen bearbeiten (Formular, scrollbar)</div>
+  <div class="phone long">
+    <div class="status"><span>9:41</span><span class="ind"><span class="sig"><i style="height:4px"></i><i style="height:6px"></i><i style="height:8px"></i><i style="height:11px"></i></span><i data-i="wifi" class="ic-16"></i><span class="bat"><i></i></span></span></div>
+    <div class="fbar"><span class="bk"><i data-i="back" class="ic-20"></i></span>Unternehmen bearbeiten</div>
+    <div class="scroll" style="padding:16px 16px 20px;">
+      <div class="fcard"><h5><i data-i="image" class="ic-20"></i>Logo</h5>
+        <div class="logo-up"><div class="lg"><div style="background:#0096A4;width:56px;height:56px;border-radius:12px;color:#fff;font-weight:700;font-size:18px;display:flex;align-items:center;justify-content:center;">ML</div><span class="badge"><i data-i="edit" class="ic-16"></i></span></div><div style="font-size:12px;color:var(--n500);line-height:1.55;">PNG oder JPG<br>quadratisch, max. 2 MB<br><span style="color:var(--teal);font-weight:700;">Logo ändern</span></div></div>
+      </div>
+      <div class="fcard"><h5><i data-i="business" class="ic-20"></i>Allgemein</h5>
+        <div class="field"><label>Firmenname <span class="req">*</span></label><div class="input" style="background:#fff;color:var(--n900);"><span class="grow">Müller Logistik GmbH</span></div></div>
+        <div class="tgl-row"><div><span class="on" data-en="Status: Active">Status: Aktiv</span><small>Unternehmen ist in der App sichtbar</small></div><span class="tgl"></span></div>
+      </div>
+      <div class="fcard"><h5><i data-i="phone" class="ic-20"></i>Kontakt</h5>
+        <div class="field"><label>E-Mail <span class="req">*</span></label><div class="input" style="background:#fff;color:var(--n900);"><i data-i="email" class="lead ic-20"></i><span class="grow">ausbildung@mueller-logistik.de</span></div></div>
+        <div class="field"><label>Telefon</label><div class="input" style="background:#fff;color:var(--n900);"><i data-i="phone" class="lead ic-20"></i><span class="grow">0341 123 456 78</span></div></div>
+        <div class="field"><label>Mobil (optional)</label><div class="input" style="background:#fff;color:var(--n900);"><i data-i="phone" class="lead ic-20"></i><span class="grow">0171 234 56 78</span></div></div>
+        <div class="field"><label>Website</label><div class="input" style="background:#fff;color:var(--n900);"><i data-i="web" class="lead ic-20"></i><span class="grow">www.mueller-logistik.de</span></div></div>
+      </div>
+      <div class="fcard"><h5><i data-i="location" class="ic-20"></i>Adresse</h5>
+        <div class="field"><label>Adresse</label><div class="input" style="background:#fff;color:var(--n900);"><i data-i="location" class="lead ic-20"></i><span class="grow">Hauptstraße 12</span></div></div>
+        <div class="row2"><div class="field"><label>PLZ</label><div class="input" style="background:#fff;color:var(--n900);"><span class="grow">04109</span></div></div><div class="field"><label>Stadt</label><div class="input" style="background:#fff;color:var(--n900);"><span class="grow">Leipzig</span><i data-i="chevron" class="trail ic-20"></i></div></div></div>
+      </div>
+      <div class="fcard"><h5><i data-i="document" class="ic-20"></i>Beschreibung</h5>
+        <div class="desc-prev">Als familiengeführtes Logistikunternehmen bewegen wir seit über 30 Jahren Waren in ganz Mitteldeutschland. Mit 250 Mitarbeitenden an drei Standorten sind wir einer der größten Ausbildungsbetriebe der Region.</div>
+        <div class="btn btn-outline" style="height:44px;font-size:14px;border-radius:10px;margin-top:12px;"><i data-i="edit" class="ic-18"></i>Beschreibung bearbeiten</div>
+      </div>
+      <div class="fcard"><h5><i data-i="image" class="ic-20"></i>Bilder</h5><div class="thumbs"><div class="photo p1"><i data-i="image" class="ic-20"></i><span class="x"><i data-i="close" class="ic-16"></i></span></div><div class="photo p2"><i data-i="image" class="ic-20"></i><span class="x"><i data-i="close" class="ic-16"></i></span></div><div class="photo p3"><i data-i="image" class="ic-20"></i><span class="x"><i data-i="close" class="ic-16"></i></span></div><div class="photo p4"><i data-i="image" class="ic-20"></i><span class="x"><i data-i="close" class="ic-16"></i></span></div><div class="photo p5"><i data-i="image" class="ic-20"></i><span class="x"><i data-i="close" class="ic-16"></i></span></div><div class="addt"><i data-i="upload" class="ic-20"></i>Hochladen</div></div></div>
+      <div class="fcard"><h5><i data-i="attach" class="ic-20"></i>Dokumente</h5><div style="border:1px solid var(--n200);border-radius:12px;padding:0 12px;"><div class="doc"><span class="ft pdf"><i data-i="pdf" class="ic-20"></i></span><div class="nm">Ausbildungsbroschüre_2027.pdf<small>PDF</small></div><span class="ibtn del" style="width:34px;height:34px;"><i data-i="close" class="ic-16"></i></span></div><div class="doc"><span class="ft pdf"><i data-i="pdf" class="ic-20"></i></span><div class="nm">Unternehmensprofil.pdf<small>PDF</small></div><span class="ibtn del" style="width:34px;height:34px;"><i data-i="close" class="ic-16"></i></span></div><div class="doc"><span class="ft word"><i data-i="document" class="ic-20"></i></span><div class="nm">Bewerbungstipps.docx<small>Word</small></div><span class="ibtn del" style="width:34px;height:34px;"><i data-i="close" class="ic-16"></i></span></div></div><div class="upload" style="margin-top:10px;justify-content:center;"><i data-i="upload" class="ic-20"></i>Dokument hochladen (PDF, Word)</div></div>
+      <div class="fcard" style="margin-bottom:0;"><h5><i data-i="play" class="ic-20"></i>YouTube-Videos</h5><div class="vrow"><div class="input" style="background:#fff;color:var(--n900);"><i data-i="link" class="lead ic-20"></i><span class="grow">youtube.com/watch?v=a1B2c3D4e5F</span></div><span class="ibtn del"><i data-i="delete" class="ic-18"></i></span></div><div class="vrow"><div class="input" style="background:#fff;color:var(--n900);"><i data-i="link" class="lead ic-20"></i><span class="grow">youtube.com/watch?v=Z9y8X7w6V5u</span></div><span class="ibtn del"><i data-i="delete" class="ic-18"></i></span></div><div class="linkbtn"><i data-i="add" class="ic-18"></i>Video-Link hinzufügen</div></div>
+    </div>
+    <div class="action-bar" style="height:104px;">
+      <div class="btns"><div class="btn btn-outline" style="flex:1;font-size:15px;"><i data-i="visibility" class="ic-20"></i>Vorschau</div><div class="btn btn-primary" style="flex:1;font-size:15px;"><i data-i="check" class="ic-20"></i>Speichern</div></div>
+      <div class="home-ind"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ================= 14 BESCHREIBUNG BEARBEITEN (POP-UP) ================= -->
+<div class="screen-wrap">
+  <div class="screen-label"><b>14</b>Beschreibung bearbeiten (Pop-up)</div>
+  <div class="phone">
+    <div class="status"><span>9:41</span><span class="ind"><span class="sig"><i style="height:4px"></i><i style="height:6px"></i><i style="height:8px"></i><i style="height:11px"></i></span><i data-i="wifi" class="ic-16"></i><span class="bat"><i></i></span></span></div>
+    <div class="fbar"><span class="bk"><i data-i="back" class="ic-20"></i></span>Unternehmen bearbeiten</div>
+    <div class="scroll" style="padding:16px 16px 20px;">
+      <div class="fcard"><h5><i data-i="business" class="ic-20"></i>Allgemein</h5>
+        <div class="field"><label>Firmenname <span class="req">*</span></label><div class="input" style="background:#fff;color:var(--n900);"><span class="grow">Müller Logistik GmbH</span></div></div>
+      </div>
+    </div>
+    <div class="overlay"></div>
+    <div class="sheet" style="top:110px;padding-bottom:28px;">
+      <div style="width:40px;height:5px;border-radius:3px;background:var(--n200);margin:0 auto 14px;"></div>
+      <div style="display:flex;align-items:center;justify-content:space-between;"><div style="font-size:20px;font-weight:800;">Beschreibung bearbeiten</div><span style="width:34px;height:34px;border-radius:50%;background:var(--n100);display:flex;align-items:center;justify-content:center;color:var(--n700);"><i data-i="close" class="ic-18"></i></span></div>
+      <div class="editor" style="margin-top:16px;flex:1;display:flex;flex-direction:column;border-color:var(--teal);box-shadow:0 0 0 4px rgba(0,150,164,0.12);">
+        <div class="tb"><span class="on">B</span><span style="font-style:italic">I</span><span style="text-decoration:underline">U</span><span>•</span><span>1.</span><span><i data-i="link" class="ic-18"></i></span></div>
+        <div class="tx" style="flex:1;">
+          <p style="margin:0 0 10px;">Als familiengeführtes Logistikunternehmen bewegen wir seit über 30 Jahren Waren in ganz Mitteldeutschland. Mit 250 Mitarbeitenden an drei Standorten sind wir einer der größten Ausbildungsbetriebe der Region.</p>
+          <p style="margin:0 0 6px;font-weight:700;color:var(--n900);">Was dich bei uns erwartet</p>
+          <ul style="margin:0;padding-left:18px;"><li>Moderne Lagerprozesse und Disposition</li><li>Persönliche Betreuung durch Ausbilder/-innen</li><li>Übernahmegarantie bei guten Leistungen</li></ul>
+        </div>
+      </div>
+      <div style="text-align:right;font-size:11px;color:var(--n500);margin-top:8px;">412 / 2000</div>
+      <div style="display:flex;gap:10px;margin-top:14px;">
+        <div class="btn" style="flex:1;height:52px;font-size:15px;background:var(--n100);color:var(--n700);">Abbrechen</div>
+        <div class="btn btn-primary" style="flex:1;height:52px;font-size:15px;"><i data-i="check" class="ic-20"></i>Übernehmen</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ================= 15 UNTERNEHMEN VORSCHAU ================= -->
+<div class="screen-wrap">
+  <div class="screen-label"><b>15</b>Unternehmen – Vorschau (scrollbar)</div>
+  <div class="phone long">
+    <div class="teal-head">
+      <div class="status light"><span>9:41</span><span class="ind"><span class="sig"><i style="height:4px"></i><i style="height:6px"></i><i style="height:8px"></i><i style="height:11px"></i></span><i data-i="wifi" class="ic-16"></i><span class="bat"><i></i></span></span></div>
+      <div class="inner head-row" style="text-align:left;padding:6px 16px 70px;"><span class="back"><i data-i="visibility" class="ic-18"></i>Vorschau</span><span class="fav glass"><i data-i="close" class="ic-20"></i></span></div>
+    </div>
+    <div class="scroll">
+      <div class="detail-card">
+        <div style="display:flex;gap:14px;align-items:center;">
+          <div class="clogo" style="width:72px;height:72px;box-shadow:0 4px 15px rgba(0,0,0,0.1);border:0;border-radius:10px;"><div class="mark" style="background:#0096A4;width:54px;height:54px;font-size:18px;">ML</div></div>
+          <div style="flex:1;min-width:0;"><h2>Müller Logistik GmbH</h2>
+            <div style="display:flex;gap:5px;align-items:flex-start;margin-top:6px;font-size:13px;font-weight:500;line-height:1.4;color:var(--n700);"><i data-i="location" class="ic-16" style="color:var(--teal);flex-shrink:0;"></i><span>Hauptstraße 12, 04109 Leipzig</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="content" style="padding-top:0;padding-bottom:28px;">
+        <div class="sec">Kontakt</div>
+        <div class="card" style="padding:6px 16px;">
+          <div class="crow"><div class="tile"><i data-i="email" class="ic-20"></i></div><div><div class="lbl">E-Mail</div><div class="val">ausbildung@mueller-logistik.de</div></div></div>
+          <div class="crow"><div class="tile"><i data-i="phone" class="ic-20"></i></div><div><div class="lbl">Telefon</div><div class="val">0341 123 456 78</div></div></div>
+          <div class="crow"><div class="tile"><i data-i="phone" class="ic-20"></i></div><div><div class="lbl">Mobil</div><div class="val">0171 234 56 78</div></div></div>
+          <div class="crow"><div class="tile"><i data-i="web" class="ic-20"></i></div><div><div class="lbl">Website</div><div class="val">www.mueller-logistik.de</div></div></div>
+          <div class="crow"><div class="tile"><i data-i="location" class="ic-20"></i></div><div><div class="lbl">Adresse</div><div class="val">Hauptstraße 12, 04109 Leipzig</div></div></div>
+        </div>
+
+        <div class="sec">Über uns</div>
+        <div class="prose">
+          <p>Als familiengeführtes Logistikunternehmen bewegen wir seit über 30 Jahren Waren in ganz Mitteldeutschland. Mit 250 Mitarbeitenden an drei Standorten sind wir einer der größten Ausbildungsbetriebe der Region.</p>
+          <h4 style="margin-top:0">Was dich bei uns erwartet</h4>
+          <ul><li>Moderne Lagerprozesse und Disposition</li><li>Persönliche Betreuung durch Ausbilder/-innen</li><li>Sehr gute Übernahmechancen</li></ul>
+        </div>
+
+        <div class="sec">Videos <small>2 Videos</small></div>
+        <div class="hscroll">
+          <div class="video" style="width:300px"><div class="ph"></div><div class="ttl">Ein Tag bei Müller Logistik</div><div class="play"><i data-i="play"></i></div><div class="cap"><span>▶ YouTube</span><span>2:45</span></div></div>
+          <div class="video" style="width:300px"><div class="ph"></div><div class="ttl">Ausbildung bei uns</div><div class="play"><i data-i="play"></i></div><div class="cap"><span>▶ YouTube</span><span>1:30</span></div></div>
+        </div>
+
+        <div class="sec">Galerie <small>7 Bilder</small></div>
+        <div class="gallery">
+          <div class="photo big p1"><i data-i="image" class="ic-20"></i></div>
+          <div class="photo p2"><i data-i="image" class="ic-20"></i></div>
+          <div class="photo p3"><i data-i="image" class="ic-20"></i></div>
+          <div class="photo p4"><i data-i="image" class="ic-20"></i></div>
+          <div class="photo p5"><i data-i="image" class="ic-20"></i><div class="more">+3</div></div>
+        </div>
+
+        <div class="sec">Dokumente <small>3 Dateien</small></div>
+        <div class="docs">
+          <div class="doc"><span class="ft pdf"><i data-i="pdf" class="ic-20"></i></span><div class="nm">Ausbildungsbroschüre_2027.pdf<small>PDF</small></div><span class="dl"><i data-i="download" class="ic-18"></i></span></div>
+          <div class="doc"><span class="ft pdf"><i data-i="pdf" class="ic-20"></i></span><div class="nm">Unternehmensprofil.pdf<small>PDF</small></div><span class="dl"><i data-i="download" class="ic-18"></i></span></div>
+          <div class="doc"><span class="ft word"><i data-i="document" class="ic-20"></i></span><div class="nm">Bewerbungstipps.docx<small>Word</small></div><span class="dl"><i data-i="download" class="ic-18"></i></span></div>
+        </div>
+
+
+        <div class="sec" style="font-size:19px;font-weight:800;color:var(--n900);">Offene Stellen</div>
+        <div class="jcard">
+          <div class="head"><div><span class="chip chip-neutral">Ausbildung</span><div class="title">Fachkraft für Lagerlogistik</div></div><span class="fav"><i data-i="favB" class="ic-18"></i></span></div>
+          <div class="meta"><div class="m light"><i data-i="location" class="ic-18"></i>Leipzig</div></div>
+          <div class="foot" style="justify-content:space-between;"><div class="mini-act"><span><i data-i="phone" class="ic-16"></i>Anrufen</span><span><i data-i="email" class="ic-16"></i>E-Mail</span></div><div class="link">Details <i data-i="arrow" class="ic-18"></i></div></div>
+        </div>
+        <div class="jcard" style="margin-bottom:0;">
+          <div class="head"><div><span class="chip chip-neutral">Ausbildung</span><div class="title">Kaufmann/-frau für Büromanagement</div></div><span class="fav on"><i data-i="favorite" class="ic-18"></i></span></div>
+          <div class="meta"><div class="m light"><i data-i="location" class="ic-18"></i>Leipzig, Halle</div></div>
+          <div class="foot" style="justify-content:space-between;"><div class="mini-act"><span><i data-i="phone" class="ic-16"></i>Anrufen</span><span><i data-i="email" class="ic-16"></i>E-Mail</span></div><div class="link">Details <i data-i="arrow" class="ic-18"></i></div></div>
+        </div>
+      </div>
+    </div>
+    <div class="action-bar">
+      <div class="btns">
+        <div class="btn btn-outline" style="flex:1;font-size:15px;"><i data-i="edit" class="ic-20"></i>Bearbeiten</div>
+        <div class="btn btn-primary" style="flex:1;font-size:15px;"><i data-i="check" class="ic-20"></i>Speichern</div>
+      </div>
+      <div class="home-ind"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ================= 17 JOBS VERWALTEN ================= -->
+<div class="screen-wrap">
+  <div class="screen-label"><b>16</b>Jobs verwalten</div>
+  <div class="phone">
+    <div class="teal-head">
+      <div class="status light"><span>9:41</span><span class="ind"><span class="sig"><i style="height:4px"></i><i style="height:6px"></i><i style="height:8px"></i><i style="height:11px"></i></span><i data-i="wifi" class="ic-16"></i><span class="bat"><i></i></span></span></div>
+      <div class="inner" style="padding-bottom:64px;"><h1>Jobs verwalten</h1><p>Erstelle Stellenanzeigen und halte sie aktuell.</p></div>
+    </div>
+    <div class="scroll">
+      <div class="search-card" style="flex-direction:row;"><div class="input" style="flex:1;min-width:0;"><i data-i="search" class="lead ic-20"></i><span class="grow">Jobs suchen …</span></div><div class="input" style="width:118px;flex:none;"><i data-i="tune" class="lead ic-20"></i><span class="grow" style="color:var(--n800)">Alle</span><i data-i="chevron" class="trail ic-20"></i></div></div>
+      <div class="content">
+        <div class="mcard"><div class="row" style="align-items:flex-start;"><div style="flex:1;min-width:0;"><div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:6px;"><span class="chip chip-teal">Ausbildung</span><span class="chip chip-teal">Vollzeit</span></div><div class="nm">Kaufmann/-frau für Büromanagement</div><div class="sb"><i data-i="business" class="ic-16"></i>Müller Logistik GmbH</div><div class="sb"><i data-i="location" class="ic-16"></i>Leipzig, Halle</div></div><span class="st on">Aktiv</span></div><div class="acts"><div class="act edit"><i data-i="edit" class="ic-16"></i>Bearbeiten</div><div class="act del"><i data-i="delete" class="ic-16"></i>Löschen</div></div></div>
+        <div class="mcard"><div class="row" style="align-items:flex-start;"><div style="flex:1;min-width:0;"><div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:6px;"><span class="chip chip-teal">Duales Studium</span></div><div class="nm">Elektrotechnik (B.Eng.)</div><div class="sb"><i data-i="business" class="ic-16"></i>Müller Logistik GmbH</div><div class="sb"><i data-i="location" class="ic-16"></i>Leipzig</div></div><span class="st on">Aktiv</span></div><div class="acts"><div class="act edit"><i data-i="edit" class="ic-16"></i>Bearbeiten</div><div class="act del"><i data-i="delete" class="ic-16"></i>Löschen</div></div></div>
+        <div class="mcard"><div class="row" style="align-items:flex-start;"><div style="flex:1;min-width:0;"><div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:6px;"><span class="chip chip-teal">Praktikum</span></div><div class="nm">Fachinformatiker/-in</div><div class="sb"><i data-i="business" class="ic-16"></i>Müller Logistik GmbH</div><div class="sb"><i data-i="location" class="ic-16"></i>Halle</div></div><span class="st off">Inaktiv</span></div><div class="acts"><div class="act edit"><i data-i="edit" class="ic-16"></i>Bearbeiten</div><div class="act del"><i data-i="delete" class="ic-16"></i>Löschen</div></div></div>
+      </div>
+    </div>
+    <div class="fab"><i data-i="add"></i></div>
+    <div class="nav"><div class="tabs" style="justify-content:space-around;">
+      <div class="tab on"><span class="pill"><i data-i="dashboard" class="ic-20"></i></span>Dashboard</div>
+      <div class="tab"><span class="pill"><i data-i="business" class="ic-20"></i></span>Unternehmen</div>
+      <div class="tab"><span class="pill"><i data-i="work" class="ic-20"></i></span>Jobs</div>
+      <div class="tab"><span class="pill"><i data-i="more" class="ic-20"></i></span>Mehr</div>
+    </div><div class="home-ind"></div></div>
+  </div>
+</div>
+
+<!-- ================= 18 JOB BEARBEITEN (FORMULAR, SCROLLBAR) ================= -->
+<div class="screen-wrap">
+  <div class="screen-label"><b>17</b>Job bearbeiten (Formular, scrollbar)</div>
+  <div class="phone long">
+    <div class="status"><span>9:41</span><span class="ind"><span class="sig"><i style="height:4px"></i><i style="height:6px"></i><i style="height:8px"></i><i style="height:11px"></i></span><i data-i="wifi" class="ic-16"></i><span class="bat"><i></i></span></span></div>
+    <div class="fbar"><span class="bk"><i data-i="back" class="ic-20"></i></span>Job bearbeiten</div>
+    <div class="scroll" style="padding:16px 16px 20px;">
+      <div class="fcard"><h5><i data-i="work" class="ic-20"></i>Allgemein</h5>
+        <div class="field"><label data-en="Company">Unternehmen</label><div class="input ro"><i data-i="business" class="lead ic-20"></i><span class="grow">Müller Logistik GmbH</span><span style="display:flex;color:var(--n500);"><i data-i="lock" class="ic-18"></i></span></div></div>
+        <div class="field"><label>Jobtitel <span class="req">*</span></label><div class="input" style="background:#fff;color:var(--n900);"><span class="grow">Kaufmann/-frau für Büromanagement</span></div></div>
+        <div class="field"><label>Jobart</label><div class="mchips"><span class="mchip">Ausbildung<i data-i="close" class="ic-16"></i></span><span class="mchip">Vollzeit<i data-i="close" class="ic-16"></i></span><span class="mchip add">+ Jobart</span></div></div>
+        <div class="tgl-row"><div><span class="on" data-en="Status: Active">Status: Aktiv</span><small>Job ist in der App sichtbar</small></div><span class="tgl"></span></div>
+      </div>
+      <div class="fcard"><h5><i data-i="email" class="ic-20"></i>Bewerbung per E-Mail</h5>
+        <div class="field"><label>E-Mail <span class="req">*</span></label><div class="input" style="background:#fff;color:var(--n900);"><i data-i="email" class="lead ic-20"></i><span class="grow">bewerbung@mueller-logistik.de</span></div></div>
+      </div>
+      <div class="fcard"><h5><i data-i="document" class="ic-20"></i>Beschreibung <span class="req">*</span></h5>
+        <div class="desc-prev">Du organisierst gerne und hast Spaß am Umgang mit Menschen? Dann starte deine Ausbildung in unserem Team in Leipzig.</div>
+        <div class="btn btn-outline" style="height:44px;font-size:14px;border-radius:10px;margin-top:12px;"><i data-i="edit" class="ic-18"></i>Beschreibung bearbeiten</div>
+      </div>
+      <div class="fcard"><h5><i data-i="attach" class="ic-20"></i>Dokumente</h5><div style="border:1px solid var(--n200);border-radius:12px;padding:0 12px;"><div class="doc"><span class="ft pdf"><i data-i="pdf" class="ic-20"></i></span><div class="nm">Stellenausschreibung_Bueromanagement.pdf<small>PDF</small></div><span class="ibtn del" style="width:34px;height:34px;"><i data-i="close" class="ic-16"></i></span></div><div class="doc"><span class="ft word"><i data-i="document" class="ic-20"></i></span><div class="nm">Ausbildungsplan.docx<small>Word</small></div><span class="ibtn del" style="width:34px;height:34px;"><i data-i="close" class="ic-16"></i></span></div></div><div class="upload" style="margin-top:10px;justify-content:center;"><i data-i="upload" class="ic-20"></i>Dokument hochladen (PDF, Word)</div></div>
+      <div class="fcard" style="margin-bottom:0;"><h5><i data-i="image" class="ic-20"></i>Bilder</h5><div class="thumbs"><div class="photo p2"><i data-i="image" class="ic-20"></i><span class="x"><i data-i="close" class="ic-16"></i></span></div><div class="photo p1"><i data-i="image" class="ic-20"></i><span class="x"><i data-i="close" class="ic-16"></i></span></div><div class="photo p4"><i data-i="image" class="ic-20"></i><span class="x"><i data-i="close" class="ic-16"></i></span></div><div class="photo p3"><i data-i="image" class="ic-20"></i><span class="x"><i data-i="close" class="ic-16"></i></span></div><div class="addt"><i data-i="upload" class="ic-20"></i>Hochladen</div></div></div>
+    </div>
+    <div class="action-bar" style="height:104px;">
+      <div class="btns"><div class="btn btn-outline" style="flex:1;font-size:15px;"><i data-i="visibility" class="ic-20"></i>Vorschau</div><div class="btn btn-primary" style="flex:1;font-size:15px;"><i data-i="check" class="ic-20"></i>Speichern</div></div>
+      <div class="home-ind"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ================= 18 JOB-BESCHREIBUNG (POP-UP) ================= -->
+<div class="screen-wrap">
+  <div class="screen-label"><b>18</b>Job-Beschreibung bearbeiten (Pop-up)</div>
+  <div class="phone">
+    <div class="status"><span>9:41</span><span class="ind"><span class="sig"><i style="height:4px"></i><i style="height:6px"></i><i style="height:8px"></i><i style="height:11px"></i></span><i data-i="wifi" class="ic-16"></i><span class="bat"><i></i></span></span></div>
+    <div class="fbar"><span class="bk"><i data-i="back" class="ic-20"></i></span>Job bearbeiten</div>
+    <div class="scroll" style="padding:16px 16px 20px;">
+      <div class="fcard"><h5><i data-i="work" class="ic-20"></i>Allgemein</h5>
+        <div class="field"><label data-en="Company">Unternehmen</label><div class="input ro"><i data-i="business" class="lead ic-20"></i><span class="grow">Müller Logistik GmbH</span><span style="display:flex;color:var(--n500);"><i data-i="lock" class="ic-18"></i></span></div></div>
+        <div class="field"><label>Jobtitel <span class="req">*</span></label><div class="input" style="background:#fff;color:var(--n900);"><span class="grow">Kaufmann/-frau für Büromanagement</span></div></div>
+      </div>
+    </div>
+    <div class="overlay"></div>
+    <div class="sheet" style="top:110px;padding-bottom:28px;">
+      <div style="width:40px;height:5px;border-radius:3px;background:var(--n200);margin:0 auto 14px;"></div>
+      <div style="display:flex;align-items:center;justify-content:space-between;"><div style="font-size:20px;font-weight:800;">Beschreibung bearbeiten</div><span style="width:34px;height:34px;border-radius:50%;background:var(--n100);display:flex;align-items:center;justify-content:center;color:var(--n700);"><i data-i="close" class="ic-18"></i></span></div>
+      <div class="editor" style="margin-top:16px;flex:1;display:flex;flex-direction:column;border-color:var(--teal);box-shadow:0 0 0 4px rgba(0,150,164,0.12);">
+        <div class="tb"><span class="on">B</span><span style="font-style:italic">I</span><span style="text-decoration:underline">U</span><span>•</span><span>1.</span><span><i data-i="link" class="ic-18"></i></span></div>
+        <div class="tx" style="flex:1;">
+          <p style="margin:0 0 10px;">Du organisierst gerne und hast Spaß am Umgang mit Menschen? Dann starte deine Ausbildung in unserem Team in Leipzig.</p>
+          <p style="margin:0 0 6px;font-weight:700;color:var(--n900);">Deine Aufgaben</p>
+          <ul style="margin:0;padding-left:18px;"><li>Organisation des Büroalltags</li><li>Kommunikation mit Kunden und Partnern</li><li>Unterstützung in Buchhaltung und Personal</li></ul>
+        </div>
+      </div>
+      <div style="text-align:right;font-size:11px;color:var(--n500);margin-top:8px;">286 / 2000</div>
+      <div style="display:flex;gap:10px;margin-top:14px;">
+        <div class="btn" style="flex:1;height:52px;font-size:15px;background:var(--n100);color:var(--n700);">Abbrechen</div>
+        <div class="btn btn-primary" style="flex:1;height:52px;font-size:15px;"><i data-i="check" class="ic-20"></i>Übernehmen</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ================= 19 JOB VORSCHAU ================= -->
+<div class="screen-wrap">
+  <div class="screen-label"><b>19</b>Job – Vorschau (scrollbar)</div>
+  <div class="phone long">
+    <div class="teal-head">
+      <div class="status light"><span>9:41</span><span class="ind"><span class="sig"><i style="height:4px"></i><i style="height:6px"></i><i style="height:8px"></i><i style="height:11px"></i></span><i data-i="wifi" class="ic-16"></i><span class="bat"><i></i></span></span></div>
+      <div class="inner head-row" style="text-align:left;padding:6px 16px 70px;"><span class="back"><i data-i="visibility" class="ic-18"></i>Vorschau</span><span class="fav glass"><i data-i="close" class="ic-20"></i></span></div>
+    </div>
+    <div class="scroll">
+      <div class="detail-card">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;">
+          <div style="display:flex;gap:6px;flex-wrap:wrap;"><span class="chip chip-teal">Ausbildung</span><span class="chip chip-teal">Vollzeit</span></div>
+          <div class="clogo" style="width:52px;height:52px;margin-top:-4px;"><div class="mark" style="background:#0096A4;width:38px;height:38px;font-size:13px;">ML</div></div>
+        </div>
+        <h2 style="margin-top:4px;">Kaufmann/-frau für Büromanagement</h2>
+        <div style="display:flex;align-items:center;gap:6px;color:var(--teal);font-weight:600;font-size:14px;margin-top:6px;"><i data-i="business" class="ic-18"></i>Müller Logistik GmbH</div>
+        <div style="margin-top:12px;">
+          <div class="crow"><div class="tile grey"><i data-i="location" class="ic-18"></i></div><div><div class="lbl" style="text-transform:none;font-size:11px;">Adresse</div><div class="val">Hauptstraße 12, 04109 Leipzig</div></div></div>
+        </div>
+      </div>
+      <div class="content" style="padding-top:0;padding-bottom:24px;">
+        <div class="sec">Kontakt</div>
+        <div class="card" style="padding:6px 16px;">
+          <div class="crow"><div class="tile"><i data-i="email" class="ic-20"></i></div><div><div class="lbl">E-Mail</div><div class="val">bewerbung@mueller-logistik.de</div></div></div>
+          <div class="crow"><div class="tile"><i data-i="phone" class="ic-20"></i></div><div><div class="lbl">Telefon</div><div class="val">0341 123 456 78</div></div></div>
+          <div class="crow"><div class="tile"><i data-i="web" class="ic-20"></i></div><div><div class="lbl">Website</div><div class="val">www.mueller-logistik.de</div></div></div>
+        </div>
+
+        <div class="sec">Beschreibung</div>
+        <div class="prose">
+          <p>Du organisierst gerne und hast Spaß am Umgang mit Menschen? Dann starte deine Ausbildung in unserem Team in Leipzig.</p>
+          <h4 style="margin-top:0">Deine Aufgaben</h4>
+          <ul><li>Organisation des Büroalltags</li><li>Kommunikation mit Kunden und Partnern</li><li>Unterstützung in Buchhaltung und Personal</li></ul>
+          <h4>Dein Profil</h4>
+          <ul><li>Guter Realschulabschluss oder Abitur</li><li>Sicherer Umgang mit MS Office</li></ul>
+          <h4>Wir bieten</h4>
+          <ul><li>Übernahmegarantie bei guten Leistungen</li><li>Moderne Arbeitsplätze &amp; Team-Events</li></ul>
+        </div>
+
+
+        <div class="sec">Galerie <small>4 Bilder</small></div>
+        <div class="gallery">
+          <div class="photo p2"><i data-i="image" class="ic-20"></i></div>
+          <div class="photo p1"><i data-i="image" class="ic-20"></i></div>
+          <div class="photo p4"><i data-i="image" class="ic-20"></i></div>
+          <div class="photo p3"><i data-i="image" class="ic-20"></i></div>
+        </div>
+
+        <div class="sec">Dokumente <small>2 Dateien</small></div>
+        <div class="docs">
+          <div class="doc"><span class="ft pdf"><i data-i="pdf" class="ic-20"></i></span><div class="nm">Stellenausschreibung_Bueromanagement.pdf<small>PDF</small></div><span class="dl"><i data-i="download" class="ic-18"></i></span></div>
+          <div class="doc"><span class="ft word"><i data-i="document" class="ic-20"></i></span><div class="nm">Ausbildungsplan.docx<small>Word</small></div><span class="dl"><i data-i="download" class="ic-18"></i></span></div>
+        </div>
+
+
+        <div class="sec" data-en="Company">Unternehmen</div>
+        <div class="mini-company">
+          <div class="clogo" style="width:48px;height:48px;"><div class="mark" style="background:#0096A4;width:34px;height:34px;font-size:12px;">ML</div></div>
+          <div style="flex:1;"><div style="font-size:15px;font-weight:700;">Müller Logistik GmbH</div><div style="font-size:12px;color:var(--n500);margin-top:2px;">Leipzig</div></div>
+          <div class="link" style="font-size:13px;">Profil <i data-i="arrow" class="ic-18"></i></div>
+        </div>
+      </div>
+    </div>
+    <div class="action-bar">
+      <div class="btns">
+        <div class="btn btn-outline" style="flex:1;font-size:15px;"><i data-i="edit" class="ic-20"></i>Bearbeiten</div>
+        <div class="btn btn-primary" style="flex:1;font-size:15px;"><i data-i="check" class="ic-20"></i>Speichern</div>
+      </div>
+      <div class="home-ind"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ================= 20 MEIN PROFIL ================= -->
+<div class="screen-wrap">
+  <div class="screen-label"><b>20</b>Mein Profil (Formular, scrollbar)</div>
+  <div class="phone long">
+    <div class="status"><span>9:41</span><span class="ind"><span class="sig"><i style="height:4px"></i><i style="height:6px"></i><i style="height:8px"></i><i style="height:11px"></i></span><i data-i="wifi" class="ic-16"></i><span class="bat"><i></i></span></span></div>
+    <div class="fbar"><span class="bk"><i data-i="back" class="ic-20"></i></span>Mein Profil</div>
+    <div class="scroll" style="padding:16px 16px 20px;">
+      <div style="display:flex;flex-direction:column;align-items:center;gap:6px;margin:6px 0 18px;">
+        <div class="clogo" style="width:88px;height:88px;border:0;border-radius:14px;box-shadow:0 4px 15px rgba(0,0,0,0.1);"><div class="mark" style="background:#0096A4;width:64px;height:64px;font-size:22px;">ML</div></div>
+        <div style="font-size:18px;font-weight:700;margin-top:4px;text-align:center;">Müller Logistik GmbH</div>
+      </div>
+      <div class="fcard"><h5><i data-i="person" class="ic-20"></i>Persönliche Daten</h5>
+        <div class="field"><label>E-Mail</label><div class="input ro"><i data-i="email" class="lead ic-20"></i><span class="grow">max.krueger@mueller-logistik.de</span><span style="display:flex;color:var(--n500);"><i data-i="lock" class="ic-18"></i></span></div><div class="hint"><i data-i="lock" class="ic-16"></i><span>E-Mail kann nicht geändert werden</span></div></div>
+      </div>
+      <div class="fcard" style="margin-bottom:0;"><h5><i data-i="lock" class="ic-20"></i>Passwort ändern</h5>
+        <div class="field"><label>Aktuelles Passwort</label><div class="input" style="background:#fff;color:var(--n900);"><i data-i="lock" class="lead ic-20"></i><span class="grow">••••••••••</span><i data-i="visibility" class="ic-20" style="color:var(--n500)"></i></div></div>
+        <div class="field"><label>Neues Passwort</label><div class="input" style="background:#fff;color:var(--n900);"><i data-i="lock" class="lead ic-20"></i><span class="grow">••••••••••</span><i data-i="visibility" class="ic-20" style="color:var(--n500)"></i></div></div>
+        <div class="field"><label>Passwort bestätigen</label><div class="input" style="background:#fff;color:var(--n900);"><i data-i="lock" class="lead ic-20"></i><span class="grow">••••••••••</span><i data-i="visibility" class="ic-20" style="color:var(--n500)"></i></div></div>
+        <div style="font-size:12px;color:var(--n500);">Mindestens 8 Zeichen</div>
+      </div>
+    </div>
+    <div class="action-bar" style="height:104px;">
+      <div class="btns"><div class="btn btn-primary" style="flex:1;font-size:15px;"><i data-i="check" class="ic-20"></i>Speichern</div></div>
+      <div class="home-ind"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ================= 24 LÖSCHEN BESTÄTIGEN (DIALOG) ================= -->
+<div class="screen-wrap">
+  <div class="screen-label"><b>21</b>Löschen bestätigen (Dialog)</div>
+  <div class="phone">
+    <div class="teal-head">
+      <div class="status light"><span>9:41</span><span class="ind"><span class="sig"><i style="height:4px"></i><i style="height:6px"></i><i style="height:8px"></i><i style="height:11px"></i></span><i data-i="wifi" class="ic-16"></i><span class="bat"><i></i></span></span></div>
+      <div class="inner" style="padding-bottom:64px;"><h1>Jobs verwalten</h1><p>Erstelle Stellenanzeigen und halte sie aktuell.</p></div>
+    </div>
+    <div class="scroll">
+      <div class="search-card" style="flex-direction:row;"><div class="input" style="flex:1;min-width:0;"><i data-i="search" class="lead ic-20"></i><span class="grow">Jobs suchen …</span></div><div class="input" style="width:118px;flex:none;"><i data-i="tune" class="lead ic-20"></i><span class="grow" style="color:var(--n800)">Alle</span><i data-i="chevron" class="trail ic-20"></i></div></div>
+      <div class="content">
+        <div class="mcard"><div class="row" style="align-items:flex-start;"><div style="flex:1;min-width:0;"><div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:6px;"><span class="chip chip-teal">Ausbildung</span><span class="chip chip-teal">Vollzeit</span></div><div class="nm">Kaufmann/-frau für Büromanagement</div><div class="sb"><i data-i="business" class="ic-16"></i>Müller Logistik GmbH</div><div class="sb"><i data-i="location" class="ic-16"></i>Leipzig, Halle</div></div><span class="st on">Aktiv</span></div><div class="acts"><div class="act edit"><i data-i="edit" class="ic-16"></i>Bearbeiten</div><div class="act del"><i data-i="delete" class="ic-16"></i>Löschen</div></div></div>
+        <div class="mcard"><div class="row" style="align-items:flex-start;"><div style="flex:1;min-width:0;"><div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:6px;"><span class="chip chip-teal">Duales Studium</span></div><div class="nm">Elektrotechnik (B.Eng.)</div><div class="sb"><i data-i="business" class="ic-16"></i>Müller Logistik GmbH</div><div class="sb"><i data-i="location" class="ic-16"></i>Leipzig</div></div><span class="st on">Aktiv</span></div><div class="acts"><div class="act edit"><i data-i="edit" class="ic-16"></i>Bearbeiten</div><div class="act del"><i data-i="delete" class="ic-16"></i>Löschen</div></div></div>
+      </div>
+    </div>
+    <div class="nav"><div class="tabs" style="justify-content:space-around;">
+      <div class="tab on"><span class="pill"><i data-i="dashboard" class="ic-20"></i></span>Dashboard</div>
+      <div class="tab"><span class="pill"><i data-i="business" class="ic-20"></i></span>Unternehmen</div>
+      <div class="tab"><span class="pill"><i data-i="work" class="ic-20"></i></span>Jobs</div>
+      <div class="tab"><span class="pill"><i data-i="more" class="ic-20"></i></span>Mehr</div>
+    </div><div class="home-ind"></div></div>
+    <div class="overlay" style="z-index:7;"></div>
+    <div class="dialog">
+      <div class="ico"><i data-i="delete"></i></div>
+      <div style="font-size:19px;font-weight:800;">Job löschen?</div>
+      <div style="font-size:13px;color:var(--n600);line-height:1.55;margin-top:8px;">„Elektrotechnik (B.Eng.)“ wird in den Papierkorb verschoben und ist in der App nicht mehr sichtbar.</div>
+      <div style="display:flex;gap:10px;margin-top:20px;">
+        <div class="btn" style="flex:1;height:48px;font-size:14px;background:var(--n100);color:var(--n700);">Abbrechen</div>
+        <div class="btn" style="flex:1;height:48px;font-size:14px;background:#E53E3E;color:#fff;box-shadow:0 10px 20px -8px rgba(229,62,62,0.6);">Löschen</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+</div>
+
+<script>
+  // Material icon paths (same set as @mui/icons-material used in the frontend).
+  // Replaced with inline <svg> on load so design-import tools see real vectors.
+  const P = {
+    search: "M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z",
+    location: "M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z",
+    arrow: "M12 4l-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z",
+    back: "M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z",
+    business: "M12 7V3H2v18h20V7H12zM6 19H4v-2h2v2zm0-4H4v-2h2v2zm0-4H4V9h2v2zm0-4H4V5h2v2zm4 12H8v-2h2v2zm0-4H8v-2h2v2zm0-4H8V9h2v2zm0-4H8V5h2v2zm10 12h-8v-2h2v-2h-2v-2h2v-2h-2V9h8v10zm-2-8h-2v2h2v-2zm0 4h-2v2h2v-2z",
+    work: "M20 6h-4V4c0-1.11-.89-2-2-2h-4c-1.11 0-2 .89-2 2v2H4c-1.11 0-1.99.89-1.99 2L2 19c0 1.11.89 2 2 2h16c1.11 0 2-.89 2-2V8c0-1.11-.89-2-2-2zm-6 0h-4V4h4v2z",
+    home: "M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z",
+    qr: "M9.5 6.5v3h-3v-3h3M11 5H5v6h6V5zm-1.5 9.5v3h-3v-3h3M11 13H5v6h6v-6zm6.5-6.5v3h-3v-3h3M19 5h-6v6h6V5zm-6 8h1.5v1.5H13V13zm1.5 1.5H16V16h-1.5v-1.5zM16 13h1.5v1.5H16V13zm-3 3h1.5v1.5H13V16zm1.5 1.5H16V19h-1.5v-1.5zM16 16h1.5v1.5H16V16zm1.5-1.5H19V16h-1.5v-1.5zm0 3H19V19h-1.5v-1.5zM22 7h-2V4h-3V2h5v5zm0 15v-5h-2v3h-3v2h5zM2 22h5v-2H4v-3H2v5zM2 2v5h2V4h3V2H2z",
+    calendar: "M17 12h-5v5h5v-5zM16 1v2H8V1H6v2H5c-1.11 0-1.99.9-1.99 2L3 19c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2h-1V1h-2zm3 18H5V8h14v11z",
+    email: "M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z",
+    phone: "M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z",
+    web: "M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zm6.93 6h-2.95c-.32-1.25-.78-2.45-1.38-3.56 1.84.63 3.37 1.91 4.33 3.56zM12 4.04c.83 1.2 1.48 2.53 1.91 3.96h-3.82c.43-1.43 1.08-2.76 1.91-3.96zM4.26 14C4.1 13.36 4 12.69 4 12s.1-1.36.26-2h3.38c-.08.66-.14 1.32-.14 2 0 .68.06 1.34.14 2H4.26zm.82 2h2.95c.32 1.25.78 2.45 1.38 3.56-1.84-.63-3.37-1.9-4.33-3.56zm2.95-8H5.08c.96-1.66 2.49-2.93 4.33-3.56C8.81 5.55 8.35 6.75 8.03 8zM12 19.96c-.83-1.2-1.48-2.53-1.91-3.96h3.82c-.43 1.43-1.08 2.76-1.91 3.96zM14.34 14H9.66c-.09-.66-.16-1.32-.16-2 0-.68.07-1.35.16-2h4.68c.09.65.16 1.32.16 2 0 .68-.07 1.34-.16 2zm.25 5.56c.6-1.11 1.06-2.31 1.38-3.56h2.95c-.96 1.65-2.49 2.93-4.33 3.56zM16.36 14c.08-.66.14-1.32.14-2 0-.68-.06-1.34-.14-2h3.38c.16.64.26 1.31.26 2s-.1 1.36-.26 2h-3.38z",
+    person: "M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z",
+    chevron: "M7.41 8.59 12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41z",
+    close: "M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z",
+    attach: "M16.5 6v11.5c0 2.21-1.79 4-4 4s-4-1.79-4-4V5c0-1.38 1.12-2.5 2.5-2.5s2.5 1.12 2.5 2.5v10.5c0 .55-.45 1-1 1s-1-.45-1-1V6H10v9.5c0 1.38 1.12 2.5 2.5 2.5s2.5-1.12 2.5-2.5V5c0-2.21-1.79-4-4-4S7 2.79 7 5v12.5c0 3.04 2.46 5.5 5.5 5.5s5.5-2.46 5.5-5.5V6h-1.5z",
+    money: "M11.8 10.9c-2.27-.59-3-1.2-3-2.15 0-1.09 1.01-1.85 2.7-1.85 1.78 0 2.44.85 2.5 2.1h2.21c-.07-1.72-1.12-3.3-3.21-3.81V3h-3v2.16c-1.94.42-3.5 1.68-3.5 3.61 0 2.31 1.91 3.46 4.7 4.13 2.5.6 3 1.48 3 2.41 0 .69-.49 1.79-2.7 1.79-2.06 0-2.87-.92-2.98-2.1h-2.2c.12 2.19 1.76 3.42 3.68 3.83V21h3v-2.15c1.95-.37 3.5-1.5 3.5-3.65 0-2.98-2.55-4-4.93-4.3z",
+    flash: "M7 2v11h3v9l7-12h-4l4-8z",
+    document: "M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z",
+    check: "M9 16.17 4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z",
+    more: "M6 10c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm12 0c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm-6 0c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2z",
+    chat: "M20 2H4c-1.1 0-1.99.9-1.99 2L2 22l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zM6 9h12v2H6V9zm8 5H6v-2h8v2zm4-6H6V6h12v2z",
+    favorite: "M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z",
+    favB: "M16.5 3c-1.74 0-3.41.81-4.5 2.09C10.91 3.81 9.24 3 7.5 3 4.42 3 2 5.42 2 8.5c0 3.78 3.4 6.86 8.55 11.54L12 21.35l1.45-1.32C18.6 15.36 22 12.28 22 8.5 22 5.42 19.58 3 16.5 3zm-4.4 15.55l-.1.1-.1-.1C7.14 14.24 4 11.39 4 8.5 4 6.5 5.5 5 7.5 5c1.54 0 3.04.99 3.57 2.36h1.87C13.46 5.99 14.96 5 16.5 5c2 0 3.5 1.5 3.5 3.5 0 2.89-3.14 5.74-7.9 10.05z",
+    play: "M8 5v14l11-7z",
+    image: "M21 19V5c0-1.1-.9-2-2-2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2zM8.5 13.5l2.5 3.01L14.5 12l4.5 6H5l3.5-4.5z",
+    pdf: "M20 2H8c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-8.5 7.5c0 .83-.67 1.5-1.5 1.5H9v2H7.5V7H10c.83 0 1.5.67 1.5 1.5v1zm5 2c0 .83-.67 1.5-1.5 1.5h-2.5V7H15c.83 0 1.5.67 1.5 1.5v3zm4-3H19v1h1.5V11H19v2h-1.5V7h3v1.5zM9 9.5h1v-1H9v1zM4 6H2v14c0 1.1.9 2 2 2h14v-2H4V6zm10 5.5h1v-3h-1v3z",
+    download: "M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z",
+    clock: "M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z",
+    directions: "M21.71 11.29l-9-9c-.39-.39-1.02-.39-1.41 0l-9 9c-.39.39-.39 1.02 0 1.41l9 9c.39.39 1.02.39 1.41 0l9-9c.39-.38.39-1.01 0-1.41zM14 14.5V12h-4v3H8v-4c0-.55.45-1 1-1h5V7.5l3.5 3.5-3.5 3.5z",
+    dashboard: "M3 13h8V3H3v10zm0 8h8v-6H3v6zm10 0h8V11h-8v10zm0-18v6h8V3h-8z",
+    edit: "M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04c.39-.39.39-1.02 0-1.41l-2.34-2.34a.9959.9959 0 0 0-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z",
+    delete: "M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z",
+    add: "M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z",
+    lock: "M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z",
+    visibility: "M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z",
+    logout: "M17 7l-1.41 1.41L18.17 11H8v2h10.17l-2.58 2.58L17 17l5-5zM4 5h8V3H4c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h8v-2H4V5z",
+    tune: "M3 17v2h6v-2H3zM3 5v2h10V5H3zm10 16v-2h8v-2h-8v-2h-2v6h2zM7 9v2H3v2h4v2h2V9H7zm14 4v-2H11v2h10zm-6-4h2V7h4V5h-4V3h-2v6z",
+    upload: "M9 16h6v-6h4l-7-7-7 7h4zm-4 2h14v2H5z",
+    label: "M17.63 5.84C17.27 5.33 16.67 5 16 5L5 5.01C3.9 5.01 3 5.9 3 7v10c0 1.1.9 1.99 2 1.99L16 19c.67 0 1.27-.33 1.63-.84L22 12l-4.37-6.16z",
+    factory: "M22 22H2V10l7-3v2l5-2v3h3l1-8h3l1 8v12zM12 9.95l-5 2V10l-3 1.32V20h16v-8h-8V9.95zM11 18h2v-4h-2v4zm-4 0h2v-4H7v4zm10-4h-2v4h2v-4z",
+    people: "M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z",
+    link: "M3.9 12c0-1.71 1.39-3.1 3.1-3.1h4V7H7c-2.76 0-5 2.24-5 5s2.24 5 5 5h4v-1.9H7c-1.71 0-3.1-1.39-3.1-3.1zM8 13h8v-2H8v2zm9-6h-4v1.9h4c1.71 0 3.1 1.39 3.1 3.1s-1.39 3.1-3.1 3.1h-4V17h4c2.76 0 5-2.24 5-5s-2.24-5-5-5z",
+    category: "M12 2l-5.5 9h11L12 2zm0 3.84L13.93 9h-3.87L12 5.84zM17.5 13c-2.49 0-4.5 2.01-4.5 4.5s2.01 4.5 4.5 4.5 4.5-2.01 4.5-4.5-2.01-4.5-4.5-4.5zm0 7c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5zM3 21.5h8v-8H3v8zm2-6h4v4H5v-4z",
+    chevR: "M10 6 8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z",
+    wifi: "M12 21l3.6-4.8C14.6 15.4 13.3 15 12 15s-2.6.4-3.6 1.2L12 21zm0-18C7.95 3 4.21 4.34 1.2 6.6L3 9c2.5-1.88 5.62-3 9-3s6.5 1.12 9 3l1.8-2.4C19.79 4.34 16.05 3 12 3zm0 6c-2.7 0-5.19.89-7.2 2.4l1.8 2.4C8.1 12.67 9.97 12 12 12s3.9.67 5.4 1.8l1.8-2.4C17.19 9.89 14.7 9 12 9z"
+  };
+  document.querySelectorAll('i[data-i]').forEach(el => {
+    const d = P[el.dataset.i]; if (!d) return;
+    const cls = el.className;
+    const wrap = document.createElement('span');
+    wrap.className = cls; wrap.style.display = 'inline-flex';
+    wrap.innerHTML = `<svg class="ic" viewBox="0 0 24 24"><path d="${d}"/></svg>`;
+    el.replaceWith(wrap);
+  });
+
+  // ---- Language: German is the source text, English comes from this table ----
+  const T_EN = {
+"Splash": "Splash",
+"Startseite – Stadt wählen": "Home – Choose city",
+"Startseite": "Home",
+"Unternehmen – Liste": "Companies – List",
+"Unternehmen – Detail (komplett)": "Company – Detail (full)",
+"Unternehmen – Detail (komplett, scrollbar)": "Company – Detail (full, scrollable)",
+"Jobs – Liste": "Jobs – List",
+"Job – Detail (komplett)": "Job – Detail (full)",
+"Job – Detail (komplett, scrollbar)": "Job – Detail (full, scrollable)",
+"Bewerbung – Formular": "Application – Form",
+"QR-Code scannen": "Scan QR code",
+"Mehr – Menü": "More – Menu",
+"Favoriten – Jobs": "Favorites – Jobs",
+"Favoriten – Unternehmen": "Favorites – Companies",
+"Willkommen – Rolle wählen": "Welcome – Choose role",
+"Arbeitgeber – Login": "Employer – Login",
+"Arbeitgeber – Dashboard": "Employer – Dashboard",
+"Unternehmen verwalten": "Manage companies",
+"Unternehmen bearbeiten (Formular)": "Edit company (form)",
+"Unternehmen bearbeiten (Formular, scrollbar)": "Edit company (form, scrollable)",
+"Jobs verwalten": "Manage jobs",
+"Job bearbeiten (Formular)": "Edit job (form)",
+"Job bearbeiten (Formular, scrollbar)": "Edit job (form, scrollable)",
+"Kategorien – Städte": "Categories – Cities",
+"Stadt bearbeiten (Formular)": "Edit city (form)",
+"Stadt bearbeiten (Formular, scrollbar)": "Edit city (form, scrollable)",
+"Kategorien – Jobarten": "Categories – Job types",
+"Jobart hinzufügen (Sheet)": "Add job type (sheet)",
+"Kategorien – Branchen": "Categories – Industries",
+"Löschen bestätigen (Dialog)": "Confirm delete (dialog)",
+"Arbeitgeber-Bereich (Login → Dashboard → Verwaltung)": "Employer area (Login → Dashboard → Management)",
+"UniRegional – Mobile App Screens": "UniRegional – Mobile App Screens (English)",
+"– Mobile App Screens": "– Mobile App Screens (English)",
+"✅ 24 UniRegional Screens erstellt": "✅ 24 UniRegional screens created (English)",
+"❌ Fehler: ": "❌ Error: ",
+"Poppins nicht gefunden – Inter wird verwendet.": "Poppins not found – using Inter.",
+"📱 App Screens": "📱 App Screens EN",
+"iPhone 390 × 844 · Theme from uniregional_app (Poppins · Orange #F1841D · Teal #0096A4 · Background #F5F7FA)": "iPhone 390 × 844 · Theme from uniregional_app (Poppins · Orange #F1841D · Teal #0096A4 · Background #F5F7FA) · English version",
+"Start": "Home",
+"Unternehmen": "Companies",
+"Favoriten": "Favorites",
+"Mehr": "More",
+"Kategorien": "Categories",
+"Vorschau": "Preview",
+"Unternehmen – Vorschau": "Company – Preview",
+"Unternehmen – Vorschau (scrollbar)": "Company – Preview (scrollable)",
+"Job – Vorschau": "Job – Preview",
+"Job – Vorschau (scrollbar)": "Job – Preview (scrollable)",
+"Job-Beschreibung bearbeiten (Pop-up)": "Edit job description (pop-up)",
+"So sehen Nutzer deine Seite": "This is how users see your page",
+"Wird vom Super-Admin festgelegt": "Set by the super admin",
+"E-Mail kann nicht geändert werden": "Email cannot be changed",
+"Nur dein Unternehmen": "Your company only",
+"Karten-URL": "Map URL",
+"Beschreibung bearbeiten": "Edit description",
+"Beschreibung bearbeiten (Pop-up)": "Edit description (pop-up)",
+"Übernehmen": "Apply",
+"Als familiengeführtes Logistikunternehmen bewegen wir seit über 30 Jahren Waren in ganz Mitteldeutschland. Mit 250 Mitarbeitenden …": "As a family-run logistics company, we have been moving goods across Central Germany for more than 30 years. With 250 employees …",
+"Mein Unternehmen": "My company",
+"Unternehmensprofil bearbeiten": "Edit company profile",
+"Jetzt entdecken": "Explore now",
+"Du bist Arbeitgeber? Hier anmelden": "Are you an employer? Log in here",
+"Du bist Arbeitgeber?": "Are you an employer?",
+"Hier anmelden": "Log in here",
+"Mehr – Arbeitgeber": "More – Employer",
+"Mein Profil (Formular)": "My profile (form)",
+"Mein Profil (Formular, scrollbar)": "My profile (form, scrollable)",
+"Mein Profil": "My profile",
+"Arbeitgeber": "Employer",
+"Konto": "Account",
+"Name und E-Mail ändern": "Change name and email",
+"Passwort ändern": "Change password",
+"Neues Passwort festlegen": "Set a new password",
+"Persönliche Daten": "Personal details",
+"Vorname": "First name",
+"Nachname": "Last name",
+"Aktuelles Passwort": "Current password",
+"Neues Passwort": "New password",
+"Passwort bestätigen": "Confirm password",
+"Mindestens 8 Zeichen": "At least 8 characters",
+"Städte, Jobarten und Branchen": "Cities, job types and industries",
+"Zurück": "Back",
+"Alle": "All",
+"Neueste": "Newest",
+"Zuletzt": "Recent",
+"Details": "Details",
+"Profil ansehen": "View profile",
+"Profil": "Profile",
+"Anrufen": "Call",
+"Mobil": "Mobile",
+"Mobil (optional)": "Mobile (optional)",
+"E-Mail und Passwort": "Email and password",
+"Aktiv": "Active",
+"Inaktiv": "Inactive",
+"Status: Aktiv": "Status: Active",
+"Status/Aktiv": "Status/Active",
+"Status/Inaktiv": "Status/Inactive",
+"Bearbeiten": "Edit",
+"Löschen": "Delete",
+"Speichern": "Save",
+"Abbrechen": "Cancel",
+"Hochladen": "Upload",
+"Abmelden": "Log out",
+"Anmelden": "Log in",
+"WILLKOMMEN": "WELCOME",
+"Dein Tor zum Traumjob!": "Your gateway to your dream job!",
+"Clever informieren in deiner UniStadt!": "Get smart info in your university city!",
+"Clever informieren\nin deiner UniStadt!": "Get smart info\nin your university city!",
+"Clever informieren": "Get smart info",
+"in deiner UniStadt!": "in your university city!",
+"Finde deinen Traumjob mit UniRegional": "Find your dream job with UniRegional",
+"Finde deinen Traumjob mit": "Find your dream job with",
+"Finde deinen Traumjob!": "Find your dream job!",
+"Entdecke renommierte Unternehmen aus deiner Region mit attraktiven Praktikums-, Studien-, Fachkräfte- und Ausbildungsangeboten. Los geht's! 🚀": "Discover renowned companies in your region offering attractive internships, study programmes, professional jobs and apprenticeships. Let's go! 🚀",
+"Wähle deine Stadt und entdecke die Unternehmen dort.": "Choose your city and discover the companies there.",
+"Stadt auswählen (A–Z)": "Select city (A–Z)",
+"Stadt auswählen": "Select city",
+"SUCHE STARTEN": "START SEARCH",
+"Entdecke TOP-Unternehmen": "Discover TOP companies",
+"Lerne interessante Unternehmen kennen und entdecke vielfältige Karriere- und Jobmöglichkeiten.": "Get to know interesting companies and discover diverse career and job opportunities.",
+"Unternehmen hier eingeben …": "Enter company here …",
+"Nach Buchstabe filtern": "Filter by letter",
+"NACH BUCHSTABE FILTERN": "FILTER BY LETTER",
+"Unternehmen entdecken": "Discover companies",
+"Über uns": "About us",
+"Als familiengeführtes Logistikunternehmen bewegen wir seit über 30 Jahren Waren in ganz Mitteldeutschland. Mit 250 Mitarbeitenden an drei Standorten sind wir einer der größten Ausbildungsbetriebe der Region.": "As a family-run logistics company, we have been moving goods across Central Germany for more than 30 years. With 250 employees at three locations, we are one of the largest training companies in the region.",
+"Als familiengeführtes Logistikunternehmen bewegen wir seit über 30 Jahren Waren in ganz Mitteldeutschland …": "As a family-run logistics company, we have been moving goods across Central Germany for more than 30 years …",
+"Was dich bei uns erwartet": "What to expect with us",
+"Moderne Lagerprozesse und Disposition": "Modern warehouse processes and dispatching",
+"Persönliche Betreuung durch Ausbilder/-innen": "Personal support from trainers",
+"Übernahmegarantie bei guten Leistungen": "Guaranteed job offer for good performance",
+"Ausbildung bei uns": "Apprenticeship with us",
+"Ein Tag bei Müller Logistik": "A day at Müller Logistik",
+"Galerie": "Gallery",
+"Dokumente": "Documents",
+"Bilder": "Images",
+"Videos": "Videos",
+"2 Dateien": "2 files",
+"3 Dateien": "3 files",
+"4 Bilder": "4 images",
+"7 Bilder": "7 images",
+"2 Videos": "2 videos",
+"Kontakt": "Contact",
+"Ansprechpartner": "Contact person",
+"Ausbildungsleiterin": "Head of apprenticeships",
+"Telefon": "Phone",
+"Telefonnummer": "Phone number",
+"Weitere Telefonnummer": "Additional phone number",
+"Adresse": "Address",
+"Route planen": "Get directions",
+"Button/Route planen": "Button/Get directions",
+"Offene Stellen": "Open positions",
+"Standorte": "Locations",
+"Standort": "Location",
+"Ausbildungsbroschüre_2027.pdf": "Apprenticeship_brochure_2027.pdf",
+"Unternehmensprofil.pdf": "Company_profile.pdf",
+"Bewerbungstipps.docx": "Application_tips.docx",
+"Finde deinen Traumjob": "Find your dream job",
+"Entdecke attraktive Stellenangebote und vielfältige Karrieremöglichkeiten.": "Discover attractive job offers and diverse career opportunities.",
+"Jobtitel oder Stichwort …": "Job title or keyword …",
+"Ausbildung": "Apprenticeship",
+"Duales Studium": "Dual study",
+"Praktikum": "Internship",
+"Vollzeit": "Full-time",
+"Teilzeit": "Part-time",
+"Werkstudent": "Working student",
+"Minijob": "Mini job",
+"Kaufmann/-frau für Büromanagement": "Office management clerk",
+"Kaufmann/-frau für Büromanagement · Müller Logistik": "Office management clerk · Müller Logistik",
+"Elektrotechnik (B.Eng.)": "Electrical engineering (B.Eng.)",
+"„Elektrotechnik (B.Eng.)“ wird in den Papierkorb verschoben und ist in der App nicht mehr sichtbar.": "“Electrical engineering (B.Eng.)” will be moved to the trash and will no longer be visible in the app.",
+"Fachinformatiker/-in": "IT specialist",
+"Fachinformatiker/-in Anwendungsentwicklung": "IT specialist – application development",
+"Fachkraft für Lagerlogistik": "Warehouse logistics specialist",
+"Deine Ausbildung im Büro": "Your apprenticeship in the office",
+"Beschreibung": "Description",
+"Beschreibung *": "Description *",
+"Du organisierst gerne und hast Spaß am Umgang mit Menschen? Dann starte deine Ausbildung in unserem Team in Leipzig.": "You enjoy organising and like working with people? Then start your apprenticeship with our team in Leipzig.",
+"Deine Aufgaben": "Your tasks",
+"Organisation des Büroalltags": "Organising daily office work",
+"• Organisation des Büroalltags": "• Organising daily office work",
+"Kommunikation mit Kunden und Partnern": "Communication with customers and partners",
+"• Kommunikation mit Kunden und Partnern …": "• Communication with customers and partners …",
+"Unterstützung in Buchhaltung und Personal": "Support in accounting and HR",
+"Dein Profil": "Your profile",
+"Guter Realschulabschluss oder Abitur": "Good secondary school certificate or A-levels",
+"Sicherer Umgang mit MS Office": "Confident with MS Office",
+"Wir bieten": "We offer",
+"Sehr gute Übernahmechancen": "Very good chances of a permanent position",
+"Moderne Arbeitsplätze & Team-Events": "Modern workplaces & team events",
+"Jetzt bewerben": "Apply now",
+"Logistik": "Logistics",
+"Energie": "Energy",
+"Handwerk": "Skilled trades",
+"Autohandel": "Car dealership",
+"Gesundheit & Pflege": "Health & care",
+"Büro & Verwaltung": "Office & administration",
+"IT & Software": "IT & software",
+"Logistik · Leipzig": "Logistics · Leipzig",
+"Energie · Leipzig": "Energy · Leipzig",
+"IT & Software · Halle": "IT & software · Halle",
+"Logistik, Büro & Verwaltung": "Logistics, Office & administration",
+"Jobart": "Job type",
+"Jobarten": "Job types",
+"Branche": "Industry",
+"Branchen": "Industries",
+"Job Überblick": "Job overview",
+"Sich für den Job bewerben": "Apply for the job",
+"Vor-/Nachname (erforderlich)": "First/last name (required)",
+"E-Mail (erforderlich)": "Email (required)",
+"E-Mail": "Email",
+"Gib deine E-Mail-Adresse ein": "Enter your email address",
+"Motivationsschreiben": "Cover letter",
+"Sehr geehrte/r Herr/Frau,\nhiermit bewerbe ich mich auf die von Ihnen ausgeschriebene Stelle in Ihrem Unternehmen. Nachfolgend übersende ich Ihnen im Anhang meine Bewerbungsunterlagen …": "Dear Sir or Madam,\nI hereby apply for the position advertised by your company. Please find my application documents attached …",
+"Sehr geehrte/r Herr/Frau,": "Dear Sir or Madam,",
+"hiermit bewerbe ich mich auf die von Ihnen ausgeschriebene Stelle in Ihrem Unternehmen. Nachfolgend übersende ich Ihnen im Anhang meine Bewerbungsunterlagen …": "I hereby apply for the position advertised by your company. Please find my application documents attached …",
+"Lebenslauf hochladen": "Upload CV",
+"PDF, DOC · max. 5 MB": "PDF, DOC · max. 5 MB",
+"Ich akzeptiere die AGB und die Datenschutzrichtlinie.": "I accept the terms and the privacy policy.",
+"Ich akzeptiere die": "I accept the",
+"AGB": "terms",
+"und die": "and the",
+"Datenschutzrichtlinie": "privacy policy",
+"QR scannen": "Scan QR",
+"QR herunterladen": "Download QR",
+"Button/QR herunterladen": "Button/Download QR",
+"Halte die Kamera auf den QR-Code": "Point the camera at the QR code",
+"Scanne den Code eines Unternehmens auf der Messe oder am Stand, um direkt zum Profil zu gelangen.": "Scan a company's code at the fair or at its stand to go straight to its profile.",
+"Du bist ein Unternehmen?": "Are you a company?",
+"Präsentiere dich auf UniRegional und finde passende Azubis in deiner Stadt.": "Present yourself on UniRegional and find suitable apprentices in your city.",
+"Preise ansehen": "View pricing",
+"Preise": "Pricing",
+"Datenschutz & AGB": "Privacy & terms",
+"Impressum": "Legal notice",
+"UniRegional | Alle Rechte vorbehalten.": "UniRegional | All rights reserved.",
+"Meine Favoriten": "My favorites",
+"Deine gespeicherten Jobs und Unternehmen an einem Ort.": "Your saved jobs and companies in one place.",
+"Tippe auf das Herz bei einem Unternehmen,\num es hier zu speichern.": "Tap the heart on a company\nto save it here.",
+"Tippe auf das Herz bei einem Unternehmen,": "Tap the heart on a company",
+"um es hier zu speichern.": "to save it here.",
+"Als Arbeitgeber anmelden": "Log in as employer",
+"Weiter als Nutzer": "Continue as user",
+"Unternehmen, Jobs und Kategorien verwalten": "Manage companies, jobs and categories",
+"Jobs und Unternehmen in deiner Stadt entdecken": "Discover jobs and companies in your city",
+"Wie möchtest du fortfahren?": "How would you like to continue?",
+"Melde dich als Arbeitgeber an oder entdecke\nJobs und Unternehmen ohne Anmeldung.": "Log in as an employer or explore\njobs and companies without logging in.",
+"Melde dich als Arbeitgeber an oder entdecke": "Log in as an employer or explore",
+"Jobs und Unternehmen ohne Anmeldung.": "jobs and companies without logging in.",
+"Arbeitgeber-Login": "Employer login",
+"Melde dich an, um deine Unternehmen und Jobs zu verwalten.": "Log in to manage your companies and jobs.",
+"Passwort": "Password",
+"Angemeldet bleiben": "Remember me",
+"Passwort vergessen?": "Forgot password?",
+"Kein Arbeitgeber? Weiter als Nutzer": "Not an employer? Continue as user",
+"Kein Arbeitgeber?": "Not an employer?",
+"Willkommen zurück,": "Welcome back,",
+"Bewerbungen": "Applications",
+"Termine": "Appointments",
+"Schnellaktionen": "Quick actions",
+"Verwaltung": "Management",
+"Button/+ Unternehmen": "Button/+ Company",
+"Hinzufügen, bearbeiten, löschen": "Add, edit, delete",
+"Stellenanzeigen pflegen": "Maintain job postings",
+"Städte verwalten": "Manage cities",
+"Messen, Termine & QR-Codes": "Fairs, dates & QR codes",
+"Jobarten verwalten": "Manage job types",
+"z. B. Ausbildung, Praktikum": "e.g. Apprenticeship, Internship",
+"Branchen verwalten": "Manage industries",
+"z. B. Logistik, IT & Software": "e.g. Logistics, IT & software",
+"Lege Unternehmen an und halte ihre Profile aktuell.": "Add companies and keep their profiles up to date.",
+"Erstelle Stellenanzeigen und halte sie aktuell.": "Create job postings and keep them up to date.",
+"Unternehmen suchen …": "Search companies …",
+"Jobs suchen …": "Search jobs …",
+"Stadt suchen …": "Search city …",
+"Jobart suchen …": "Search job type …",
+"Branche suchen …": "Search industry …",
+"Unternehmen bearbeiten": "Edit company",
+"Job bearbeiten": "Edit job",
+"Stadt bearbeiten": "Edit city",
+"Logo ändern": "Change logo",
+"PNG oder JPG": "PNG or JPG",
+"quadratisch, max. 2 MB": "square, max. 2 MB",
+"PNG oder JPG\nquadratisch, max. 2 MB\nLogo ändern": "PNG or JPG\nsquare, max. 2 MB\nChange logo",
+"Allgemein": "General",
+"Firmenname": "Company name",
+"Unternehmen ist in der App sichtbar": "Company is visible in the app",
+"Job ist in der App sichtbar": "Job is visible in the app",
+"Stadt ist in der App auswählbar": "City can be selected in the app",
+"PLZ": "ZIP code",
+"Stadt": "City",
+"Städte": "Cities",
+"Jobtitel": "Job title",
+"YouTube-Videos": "YouTube videos",
+"Video-Link hinzufügen": "Add video link",
+"Link/Video hinzufügen": "Link/Add video",
+"Dokument hochladen (PDF, Word)": "Upload document (PDF, Word)",
+"Bewerbung per E-Mail": "Applications by email",
+"Weitere E-Mail": "Additional email",
+"+ Jobart": "+ Job type",
+"+ Branche": "+ Industry",
+"+ Stadt": "+ City",
+"Verwalte Städte, Jobarten und Branchen.": "Manage cities, job types and industries.",
+"Kein Termin": "No date",
+"Veranstaltung": "Event",
+"Beginn": "Start",
+"Ende": "End",
+"Uhrzeit": "Time",
+"Wegbeschreibung (Link)": "Directions (link)",
+"QR-Code": "QR code",
+"QR-URL-Name": "QR URL name",
+"Für Plakate und Messestände. Führt direkt zu den Unternehmen dieser Stadt.": "For posters and fair stands. Leads directly to the companies in this city.",
+"Jobart hinzufügen": "Add job type",
+"Name der Jobart": "Job type name",
+"Wird beim Anlegen von Jobs als Auswahl angezeigt. Branchen werden mit dem gleichen Sheet angelegt.": "Shown as an option when creating jobs. Industries are added with the same sheet.",
+"Job löschen?": "Delete job?",
+"Button/Abbrechen": "Button/Cancel",
+"Button/Löschen": "Button/Delete",
+"Button/Speichern": "Button/Save",
+"Dialog/Löschen": "Dialog/Delete",
+"FAB/Hinzufügen": "FAB/Add",
+"Bottom Navigation (Arbeitgeber)": "Bottom Navigation (Employer)",
+"Hauptstraße 12": "Hauptstraße 12",
+"Stellenausschreibung_Bueromanagement.pdf": "Job_posting_office_management.pdf",
+"Ausbildungsplan.docx": "Training_plan.docx"
+};
+  const ORIG = new Map();
+  const texts = [];
+  const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  for (let n; (n = walker.nextNode());) {
+    if (!/[A-Za-zÄÖÜäöü]/.test(n.nodeValue) || n.parentElement.closest('script,style,.lang-switch')) continue;
+    texts.push(n); ORIG.set(n, n.nodeValue);
+  }
+  const attrs = [...document.querySelectorAll('[placeholder],[title]')];
+  attrs.forEach(el => ['placeholder', 'title'].forEach(a => el.hasAttribute(a) && (el.dataset['de' + a] = el.getAttribute(a))));
+  function tr(v, node) {
+    const st = v.trim();
+    if (!st) return v;
+    const own = node && node.parentElement.dataset.en;
+    if (own) return v.replace(st, own);
+    if (T_EN[st] != null) return v.replace(st, T_EN[st]);
+    return v;
+  }
+  const deTitle = document.title;
+  function setLang(lang) {
+    document.documentElement.lang = lang;
+    texts.forEach(n => { const o = ORIG.get(n); n.nodeValue = lang === 'en' ? tr(o, n) : o; });
+    attrs.forEach(el => ['placeholder', 'title'].forEach(a => { const o = el.dataset['de' + a]; if (o != null) el.setAttribute(a, lang === 'en' ? tr(o) : o); }));
+    document.title = lang === 'en' ? deTitle + ' (English)' : deTitle;
+    document.querySelectorAll('.lang-switch button').forEach(b => b.classList.toggle('on', b.dataset.lang === lang));
+    try { localStorage.setItem('uniregional-lang', lang); } catch (e) {}
+    if (location.hash !== '#' + lang) history.replaceState(null, '', '#' + lang);
+  }
+  document.querySelectorAll('.lang-switch button').forEach(b => b.onclick = () => setLang(b.dataset.lang));
+  let start = location.hash === '#en' || location.hash === '#de' ? location.hash.slice(1) : null;
+  try { start = start || localStorage.getItem('uniregional-lang'); } catch (e) {}
+  setLang(start === 'en' ? 'en' : 'de');
+</script>
+</body>
+</html>
