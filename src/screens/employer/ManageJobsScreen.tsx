@@ -279,13 +279,13 @@ export function ManageJobsScreen() {
         accessibilityLabel={t('createJobTitle')}
         style={({ pressed }) => [
           styles.fabWrap,
-          shadows.glowViolet,
+          shadows.glowOrange,
           { bottom: 20 + Math.min(insets.bottom, 12) },
           pressed && { opacity: 0.88 },
         ]}
       >
         <LinearGradient
-          colors={[colors.violet, colors.violetDark]}
+          colors={[colors.orange, colors.orangeDark]}
           start={{ x: 0, y: 0 }}
           end={{ x: 1, y: 1 }}
           style={styles.fabGrad}

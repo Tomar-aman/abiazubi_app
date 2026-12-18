@@ -82,14 +82,14 @@ export function Button({
         accessibilityLabel={accessibilityLabel ?? label}
         style={({ pressed }) => [
           styles.primaryWrap,
-          shadows.glowViolet,
+          shadows.glowOrange,
           pressed && !isDisabled && styles.pressed,
           isDisabled && styles.disabled,
           style,
         ]}
       >
         <LinearGradient
-          colors={[colors.violet, colors.violetDark]}
+          colors={[colors.orange, colors.orangeDark]}
           start={{ x: 0, y: 0 }}
           end={{ x: 1, y: 1 }}
           style={styles.primaryGrad}

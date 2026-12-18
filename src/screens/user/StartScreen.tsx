@@ -41,7 +41,7 @@ export function StartScreen({ navigation }: Props) {
       />
       <BlurBlob
         size={180}
-        color={colors.violetBlobSoft}
+        color={colors.orangeBlobSoft}
         blur={55}
         style={styles.blobBottomLeft}
       />
@@ -70,12 +70,12 @@ export function StartScreen({ navigation }: Props) {
 
         <Text style={styles.headline}>
           {t('startTitlePrefix')}
-          <Text style={styles.headlineViolet}>Uni</Text>
-          <Text style={styles.headlineTeal}>Regional</Text>
+          <Text style={styles.headlineOrange}>Abi </Text>
+          <Text style={styles.headlineTeal}>Azubi</Text>
         </Text>
 
         <LinearGradient
-          colors={[colors.violet, colors.teal]}
+          colors={[colors.orange, colors.teal]}
           start={{ x: 0, y: 0 }}
           end={{ x: 1, y: 0 }}
           style={styles.accentBar}
@@ -85,7 +85,7 @@ export function StartScreen({ navigation }: Props) {
 
         <View style={[styles.heroCard, shadows.elev]}>
           <LinearGradient
-            colors={[colors.teal, colors.violet]}
+            colors={[colors.teal, colors.orange]}
             start={{ x: 0, y: 0 }}
             end={{ x: 1, y: 0 }}
             style={styles.heroCardStripe}
@@ -203,7 +203,7 @@ const styles = StyleSheet.create({
     width: 8,
     height: 8,
     borderRadius: 4,
-    backgroundColor: colors.violet,
+    backgroundColor: colors.orange,
   },
   welcomePillText: {
     fontFamily: fonts.bold,
@@ -219,8 +219,8 @@ const styles = StyleSheet.create({
     color: colors.n900,
     marginTop: 16,
   },
-  headlineViolet: {
-    color: colors.violet,
+  headlineOrange: {
+    color: colors.orange,
   },
   headlineTeal: {
     color: colors.teal,

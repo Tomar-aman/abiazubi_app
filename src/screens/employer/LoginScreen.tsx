@@ -344,8 +344,8 @@ const styles = StyleSheet.create({
     backgroundColor: colors.white,
   },
   checkboxOn: {
-    backgroundColor: colors.violet,
-    borderColor: colors.violet,
+    backgroundColor: colors.orange,
+    borderColor: colors.orange,
   },
   checkLabel: {
     fontFamily: fonts.regular,

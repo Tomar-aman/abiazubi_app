@@ -14,7 +14,7 @@ export function ContactInfoBox({ page }: { page: ContactPage }) {
   return (
     <FadeInView style={[styles.card, shadows.float]}>
       <View style={styles.icon}>
-        <Icon name="phone" size={22} color={colors.violet} />
+        <Icon name="phone" size={22} color={colors.orange} />
       </View>
       {page.boxTitle ? <Text style={styles.title}>{page.boxTitle}</Text> : null}
       {page.phone ? (
@@ -57,7 +57,7 @@ const styles = StyleSheet.create({
     width: 48,
     height: 48,
     borderRadius: radii.xxl,
-    backgroundColor: colors.violetTint,
+    backgroundColor: colors.orangeTint,
     alignItems: 'center',
     justifyContent: 'center',
     marginBottom: 10,

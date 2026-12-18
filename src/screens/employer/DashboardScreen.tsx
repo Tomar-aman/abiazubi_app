@@ -56,7 +56,7 @@ export function DashboardScreen() {
       >
         <TealHeader paddingBottom={28} contentStyle={styles.headerRow}>
           <CompanyLogo
-            name={companyName || 'UniRegional'}
+            name={companyName || 'Abi Azubi'}
             logoUrl={companyLogo}
             size={48}
             radius={10}
@@ -117,9 +117,9 @@ export function DashboardScreen() {
               ]}
             >
               <View
-                style={[styles.tile, { backgroundColor: colors.violetTint }]}
+                style={[styles.tile, { backgroundColor: colors.orangeTint }]}
               >
-                <Icon name="work" size={20} color={colors.violet} />
+                <Icon name="work" size={20} color={colors.orange} />
               </View>
               <View style={styles.menuBody}>
                 <Text style={styles.menuTitle}>{t('manageJobs')}</Text>

@@ -109,7 +109,7 @@ export function SplashScreen({ navigation }: Props) {
       <StatusBar barStyle="light-content" />
       <BlurBlob
         size={260}
-        color={colors.violetBlobStrong}
+        color={colors.orangeBlobStrong}
         blur={55}
         style={styles.blobTop}
       />
@@ -168,7 +168,7 @@ export function SplashScreen({ navigation }: Props) {
         </Animated.Text>
 
         <View style={styles.dots}>
-          {[colors.violet, colors.whiteFaint, colors.whiteSubtle].map(
+          {[colors.orange, colors.whiteFaint, colors.whiteSubtle].map(
             (c, i) => (
               <Animated.View
                 key={c}

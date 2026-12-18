@@ -319,7 +319,7 @@ export function EditCompanyScreen({ navigation }: Props) {
                 <ActivityIndicator size="small" color={colors.teal} />
               ) : (
                 <CompanyLogo
-                  name={form.name || 'UniRegional'}
+                  name={form.name || 'Abi Azubi'}
                   logoUrl={form.logo?.url}
                   size={56}
                   radius={12}
@@ -677,7 +677,7 @@ const styles = StyleSheet.create({
     width: 28,
     height: 28,
     borderRadius: 14,
-    backgroundColor: colors.violet,
+    backgroundColor: colors.orange,
     borderWidth: 2,
     borderColor: colors.white,
     alignItems: 'center',

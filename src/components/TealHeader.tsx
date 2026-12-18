@@ -33,9 +33,9 @@ export function TealHeader({
     >
       <BlurBlob
         size={220}
-        color={colors.violetBlob}
+        color={colors.orangeBlob}
         blur={50}
-        style={styles.violetGlow}
+        style={styles.orangeGlow}
       />
       <View style={[styles.inner, { paddingBottom }, contentStyle]}>
         {children}
@@ -49,7 +49,7 @@ const styles = StyleSheet.create({
     position: 'relative',
     overflow: 'hidden',
   },
-  violetGlow: {
+  orangeGlow: {
     right: -60,
     top: -40,
   },

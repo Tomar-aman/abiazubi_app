@@ -106,12 +106,12 @@ export const de = {
   moreTitle: 'Mehr',
   teaserTitle: 'Du bist ein Unternehmen?',
   teaserBody:
-    'Präsentiere dich auf UniRegional und finde passende Azubis in deiner Stadt.',
+    'Präsentiere dich auf Abi Azubi und finde passende Azubis in deiner Stadt.',
   viewPricing: 'Preise ansehen',
   pricing: 'Preise',
   privacyTerms: 'Datenschutz & AGB',
   imprint: 'Impressum',
-  copyright: 'UniRegional | Alle Rechte vorbehalten.',
+  copyright: 'Abi Azubi | Alle Rechte vorbehalten.',
 
   // 08 & 09 Favourites
   favoritesTitle: 'Meine Favoriten',

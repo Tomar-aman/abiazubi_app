@@ -1,15 +1,15 @@
 import { Platform, ViewStyle } from 'react-native';
 
 export const colors = {
-  violet: '#AE599E',
-  violetDark: '#8E3F8C',
-  violetHover: '#9A4C8B',
-  violetTint: '#F8EEF6',
+  orange: '#F1841D',
+  orangeDark: '#E46F05',
+  orangeHover: '#D9720F',
+  orangeTint: '#FFF4EA',
 
-  teal: '#00ABC7',
-  tealDark: '#00788C',
-  tealHover: '#0094AD',
-  tealTint: '#E5F8FB',
+  teal: '#0096A4',
+  tealDark: '#005C66',
+  tealHover: '#007A86',
+  tealTint: '#E6FFFA',
 
   n900: '#1A202C',
   n800: '#2D3748',
@@ -25,7 +25,7 @@ export const colors = {
   bg: '#F5F7FA',
   white: '#FFFFFF',
 
-  fieldLabel: '#7D3B70',
+  fieldLabel: '#834331',
   danger: '#E53E3E',
   dangerTint: '#FFF5F5',
   success: '#2F855A',
@@ -37,12 +37,12 @@ export const colors = {
 
   overlay: 'rgba(26, 32, 44, 0.55)',
   overlayDark: 'rgba(26, 32, 44, 0.65)',
-  focusRing: 'rgba(0, 171, 199, 0.12)',
-  activeTabPill: 'rgba(0, 171, 199, 0.12)',
-  tealUploadBg: 'rgba(0, 171, 199, 0.04)',
-  tealBorderSubtle: 'rgba(0, 171, 199, 0.18)',
-  tealBorderLight: 'rgba(0, 171, 199, 0.12)',
-  tealBadgeBg: 'rgba(0, 171, 199, 0.08)',
+  focusRing: 'rgba(0, 150, 164, 0.12)',
+  activeTabPill: 'rgba(0, 150, 164, 0.12)',
+  tealUploadBg: 'rgba(0, 150, 164, 0.04)',
+  tealBorderSubtle: 'rgba(0, 150, 164, 0.18)',
+  tealBorderLight: 'rgba(0, 150, 164, 0.12)',
+  tealBadgeBg: 'rgba(0, 150, 164, 0.08)',
   glass: 'rgba(255, 255, 255, 0.16)',
   glassSubtle: 'rgba(255, 255, 255, 0.14)',
   glassChip: 'rgba(255, 255, 255, 0.18)',
@@ -51,11 +51,11 @@ export const colors = {
   whiteFaint: 'rgba(255, 255, 255, 0.5)',
   whiteSubtle: 'rgba(255, 255, 255, 0.3)',
   whiteCardGlass: 'rgba(255, 255, 255, 0.95)',
-  violetBlob: 'rgba(174, 89, 158, 0.28)',
-  violetBlobStrong: 'rgba(174, 89, 158, 0.35)',
-  violetBlobHero: 'rgba(174, 89, 158, 0.45)',
-  violetBlobSoft: 'rgba(174, 89, 158, 0.18)',
-  tealBlobSoft: 'rgba(0, 171, 199, 0.22)',
+  orangeBlob: 'rgba(241, 132, 29, 0.28)',
+  orangeBlobStrong: 'rgba(241, 132, 29, 0.35)',
+  orangeBlobHero: 'rgba(241, 132, 29, 0.45)',
+  orangeBlobSoft: 'rgba(241, 132, 29, 0.18)',
+  tealBlobSoft: 'rgba(0, 150, 164, 0.22)',
   whiteBlobSoft: 'rgba(255, 255, 255, 0.18)',
 } as const;
 
@@ -118,38 +118,38 @@ export const shadows: Record<string, ViewStyle> = {
   }),
   elev: Platform.select({
     ios: {
-      shadowColor: '#005866',
+      shadowColor: '#00505A',
       shadowOffset: { width: 0, height: 20 },
       shadowOpacity: 0.22,
       shadowRadius: 24,
     },
     default: {
       elevation: 10,
-      shadowColor: '#005866',
+      shadowColor: '#00505A',
     },
   }),
-  glowViolet: Platform.select({
+  glowOrange: Platform.select({
     ios: {
-      shadowColor: '#AE599E',
+      shadowColor: '#F1841D',
       shadowOffset: { width: 0, height: 10 },
       shadowOpacity: 0.55,
       shadowRadius: 16,
     },
     default: {
       elevation: 8,
-      shadowColor: '#AE599E',
+      shadowColor: '#F1841D',
     },
   }),
   glowTeal: Platform.select({
     ios: {
-      shadowColor: '#00ABC7',
+      shadowColor: '#0096A4',
       shadowOffset: { width: 0, height: 8 },
       shadowOpacity: 0.5,
       shadowRadius: 14,
     },
     default: {
       elevation: 6,
-      shadowColor: '#00ABC7',
+      shadowColor: '#0096A4',
     },
   }),
   tabBar: Platform.select({
@@ -215,8 +215,8 @@ export const shadows: Record<string, ViewStyle> = {
 };
 
 export const MARK_PALETTE = [
-  '#00ABC7',
-  '#AE599E',
+  '#0096A4',
+  '#F1841D',
   '#2D3748',
   '#A87B6F',
   '#2B6CB0',

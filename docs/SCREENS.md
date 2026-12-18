@@ -1,6 +1,6 @@
 # Screens (01–21)
 
-Numbers and names match the boards in `design/uniregional-app-screens.html`. **Look, texts and order
+Numbers and names match the boards in `design/abiazubi-app-screens.html`. **Look, texts and order
 come from the design**; this file adds what the picture cannot show: data source, actions, navigation,
 states. Endpoints are described in `docs/API.md`.
 
@@ -82,7 +82,7 @@ The three dots are a pager indicator (decorative).
 ### 07 Mehr – Menü
 - Teaser card "Du bist ein Unternehmen?" with "Preise ansehen" → link from `src/config/links.ts`.
 - Rows: Kontakt, Preise, Datenschutz & AGB, Impressum → links from `src/config/links.ts` (gap 3).
-- Footer logo and "UniRegional | Alle Rechte vorbehalten."
+- Footer logo and "Abi Azubi | Alle Rechte vorbehalten."
 - The employer version of this tab adds "Abmelden".
 
 ### 08 Favoriten – Jobs / 09 Favoriten – Unternehmen

@@ -30,7 +30,7 @@ class SceneDelegate: RCTDefaultReactNativeFactoryDelegate, UIWindowSceneDelegate
     #endif
     
     reactNativeFactory?.startReactNative(
-      withModuleName: "UniRegional",
+      withModuleName: "AbiAzubi",
       in: window,
       connectionOptions: connectionOptions
     )

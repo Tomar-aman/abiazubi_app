@@ -105,7 +105,7 @@ export function ProfileScreen({ navigation }: Props) {
       >
         <View style={styles.avatarBlock}>
           <CompanyLogo
-            name={companyName || 'UniRegional'}
+            name={companyName || 'Abi Azubi'}
             logoUrl={companyLogo}
             size={88}
             radius={14}

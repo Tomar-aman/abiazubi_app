@@ -20,7 +20,7 @@ export const DEFAULT_LANGUAGE: Language = 'de';
 
 /** Language setting from the admin panel (Settings → App language). */
 export type LanguageSetting = Language | 'device';
-const STORAGE_KEY = 'uniregional:language';
+const STORAGE_KEY = 'abiazubi:language';
 
 /** German, or English when the phone's language is English. */
 export function detectDeviceLanguage(): Language {

@@ -3,12 +3,12 @@ import * as Keychain from 'react-native-keychain';
 import type { City, FavouriteSnapshot } from '../api/types';
 
 const KEYS = {
-  WELCOME_SEEN: 'uniregional:welcomeSeen',
-  SAVED_CITY: 'uniregional:savedCity',
-  FAVOURITES: 'uniregional:favourites',
+  WELCOME_SEEN: 'abiazubi:welcomeSeen',
+  SAVED_CITY: 'abiazubi:savedCity',
+  FAVOURITES: 'abiazubi:favourites',
 } as const;
 
-const KEYCHAIN_SERVICE = 'de.uniregional.app.employerToken';
+const KEYCHAIN_SERVICE = 'de.abiazubi.app.employerToken';
 
 export async function loadWelcomeSeen(): Promise<boolean> {
   try {

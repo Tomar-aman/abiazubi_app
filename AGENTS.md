@@ -1,4 +1,4 @@
-# UniRegional App: build instructions for AI agents
+# Abi Azubi App: build instructions for AI agents
 
 Read this file first, then the files it points to. Together they hold everything needed to build the
 app without access to the rest of the project.
@@ -6,7 +6,7 @@ app without access to the rest of the project.
 | File | What it contains |
 |---|---|
 | `AGENTS.md` (this file) | Goal, stack, rules, folder layout, build order, known gaps, acceptance checks |
-| `design/uniregional-app-screens.html` | **The design. Build it exactly like this.** 21 screens. Open it in a browser; the DE/EN switch (top right) shows both languages. |
+| `design/abiazubi-app-screens.html` | **The design. Build it exactly like this.** 21 screens. Open it in a browser; the DE/EN switch (top right) shows both languages. |
 | `docs/SCREENS.md` | What each of the 21 screens does: data source, actions, navigation, states |
 | `docs/API.md` | Every endpoint the app uses, with request/response examples |
 | `docs/DESIGN.md` | Colours, fonts, sizes, radii and shadows taken from the design file |
@@ -14,7 +14,7 @@ app without access to the rest of the project.
 
 ## 0. The most important rule: the design is fixed
 
-`design/uniregional-app-screens.html` is the approved design. **Build every screen exactly as it is there**:
+`design/abiazubi-app-screens.html` is the approved design. **Build every screen exactly as it is there**:
 same layout, order of sections, texts, colours, sizes, icons, buttons and tab bars.
 Do not add screens, fields, buttons or sections that are not in the design, and do not leave any out.
 Do not "improve" or restyle it. If something in the design cannot work with the API, follow §7 (Known gaps)
@@ -28,7 +28,7 @@ word for word.
 
 ## 1. What the app is
 
-UniRegional is a regional job and company directory (Germany, e.g. Leipzig, Halle, Dresden).
+Abi Azubi is a regional job and company directory (Germany, e.g. Leipzig, Halle, Dresden).
 It has two areas:
 
 **User area (no login), screens 01–09**
@@ -44,7 +44,7 @@ It has two areas:
 - Dashboard → edit **my company** (logo, name, status, contact, address, description, images,
   documents, YouTube videos) with preview, **manage jobs** (list, create, edit, preview, delete),
   **my profile** (change password).
-- Employer accounts are created by the UniRegional super admin in the web admin panel. There is
+- Employer accounts are created by the Abi Azubi super admin in the web admin panel. There is
   **no registration** in the app.
 
 Only **active** companies and jobs appear in the user area (the public API filters this).
@@ -76,7 +76,7 @@ EXPO_PUBLIC_API_URL=http://192.168.1.5:4000
 ```
 
 - No trailing slash. On a real phone `localhost` is the phone: use the PC's Wi-Fi IP while developing,
-  the real domain (e.g. `https://api.uniregional.de`) in production.
+  the real domain (e.g. `https://api.abiazubi.de`) in production.
 - Public endpoints return **absolute** file URLs. Employer endpoints return **relative** ones
   (`/uploads/...`): prefix them with `EXPO_PUBLIC_API_URL` to display them, but send them back to the API
   unchanged (relative).

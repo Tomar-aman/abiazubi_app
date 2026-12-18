@@ -81,7 +81,7 @@ export function MoreScreen({ showLogout = false }: MoreScreenProps) {
         >
           <BlurBlob
             size={160}
-            color={colors.violetBlobHero}
+            color={colors.orangeBlobHero}
             blur={55}
             style={styles.teaserBlob}
           />
@@ -131,8 +131,8 @@ export function MoreScreen({ showLogout = false }: MoreScreenProps) {
                 pressed && { opacity: 0.72 },
               ]}
             >
-              <View style={[styles.tile, styles.tileViolet]}>
-                <Icon name="lock" size={20} color={colors.violet} />
+              <View style={[styles.tile, styles.tileOrange]}>
+                <Icon name="lock" size={20} color={colors.orange} />
               </View>
               <Text style={styles.menuText}>{t('employerLoginTitle')}</Text>
               <View style={styles.chevWrap}>
@@ -217,7 +217,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     gap: 6,
     marginTop: 14,
-    backgroundColor: colors.violet,
+    backgroundColor: colors.orange,
     paddingVertical: 9,
     paddingHorizontal: 14,
     borderRadius: radii.md,
@@ -251,8 +251,8 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
-  tileViolet: {
-    backgroundColor: colors.violetTint,
+  tileOrange: {
+    backgroundColor: colors.orangeTint,
   },
   tileDanger: {
     backgroundColor: colors.dangerTint,

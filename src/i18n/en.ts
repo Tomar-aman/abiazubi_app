@@ -108,12 +108,12 @@ export const en: Dictionary = {
   moreTitle: 'More',
   teaserTitle: 'Are you a company?',
   teaserBody:
-    'Present yourself on UniRegional and find suitable apprentices in your city.',
+    'Present yourself on Abi Azubi and find suitable apprentices in your city.',
   viewPricing: 'View pricing',
   pricing: 'Pricing',
   privacyTerms: 'Privacy & terms',
   imprint: 'Legal notice',
-  copyright: 'UniRegional | All rights reserved.',
+  copyright: 'Abi Azubi | All rights reserved.',
 
   // 08 & 09 Favourites
   favoritesTitle: 'My favorites',

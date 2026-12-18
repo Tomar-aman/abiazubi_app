@@ -1,9 +1,9 @@
 import React from 'react';
 import { Image, StyleSheet } from 'react-native';
 
-// The official logo, unchanged (design/brand/uniregional-logo-original.png, trimmed).
+// The official logo, unchanged (design/brand/abiazubi-logo-original.png, background removed and trimmed).
 const LOGO = require('../../assets/images/logo-full.png');
-const RATIO = 3.882; // width / height
+const RATIO = 4.571; // width / height
 
 interface LogoProps {
   /** Scale: the logo is about 2.2 × this value high (22 → 48 px). */
@@ -12,7 +12,7 @@ interface LogoProps {
   align?: 'center' | 'left';
 }
 
-/** The complete UniRegional logo incl. "Wissen, wo was geht!". Use it on light backgrounds. */
+/** The complete Abi Azubi logo incl. "Entdecke deine Region!". Use it on light backgrounds. */
 export function Logo({ size = 22, align = 'center' }: LogoProps) {
   const height = Math.round(size * 2.2);
   return (
@@ -24,7 +24,7 @@ export function Logo({ size = 22, align = 'center' }: LogoProps) {
       ]}
       resizeMode="contain"
       accessibilityRole="image"
-      accessibilityLabel="UniRegional – Wissen, wo was geht!"
+      accessibilityLabel="Abi Azubi – Entdecke deine Region!"
     />
   );
 }

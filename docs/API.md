@@ -1,4 +1,4 @@
-# UniRegional API (used by the app)
+# Abi Azubi API (used by the app)
 
 Two parts:
 

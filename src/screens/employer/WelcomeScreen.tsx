@@ -40,7 +40,7 @@ export function WelcomeScreen({ navigation }: Props) {
       <StatusBar barStyle="light-content" />
       <BlurBlob
         size={260}
-        color={colors.violetBlobStrong}
+        color={colors.orangeBlobStrong}
         blur={55}
         style={styles.blobTop}
       />
@@ -67,10 +67,10 @@ export function WelcomeScreen({ navigation }: Props) {
 
         <View style={[styles.centerCard, shadows.dialog]}>
           <LinearGradient
-            colors={[colors.violet, colors.violetDark]}
+            colors={[colors.orange, colors.orangeDark]}
             start={{ x: 0, y: 0 }}
             end={{ x: 1, y: 1 }}
-            style={[styles.circle, shadows.glowViolet]}
+            style={[styles.circle, shadows.glowOrange]}
           >
             <Icon name="search" size={44} color={colors.white} />
           </LinearGradient>

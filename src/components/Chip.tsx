@@ -90,10 +90,10 @@ export function FavHeart({
 }: FavHeartProps) {
   const iconColor = glass
     ? active
-      ? colors.violet
+      ? colors.orange
       : colors.white
     : active
-    ? colors.violet
+    ? colors.orange
     : colors.n400;
 
   const pop = useRef(new Animated.Value(1)).current;

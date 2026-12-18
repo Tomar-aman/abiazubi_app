@@ -88,7 +88,7 @@ export function EmptyState({
   return (
     <FadeInView style={styles.tip}>
       <View style={styles.tipCircle}>
-        <Icon name={icon} size={18} color={colors.violet} />
+        <Icon name={icon} size={18} color={colors.orange} />
       </View>
       <Text style={styles.tipText}>
         {line1}
@@ -195,7 +195,7 @@ const styles = StyleSheet.create({
     width: 34,
     height: 34,
     borderRadius: 17,
-    backgroundColor: colors.violetTint,
+    backgroundColor: colors.orangeTint,
     alignItems: 'center',
     justifyContent: 'center',
   },

@@ -1,4 +1,4 @@
-package de.uniregional.app
+package de.abiazubi.app
 
 import android.app.Application
 import com.facebook.react.PackageList

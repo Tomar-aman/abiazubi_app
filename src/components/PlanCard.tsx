@@ -96,7 +96,7 @@ const styles = StyleSheet.create({
     color: colors.teal,
   },
   badge: {
-    backgroundColor: colors.violetTint,
+    backgroundColor: colors.orangeTint,
     borderRadius: radii.pill,
     paddingHorizontal: 10,
     paddingVertical: 3,
@@ -104,7 +104,7 @@ const styles = StyleSheet.create({
   badgeText: {
     fontFamily: fonts.bold,
     fontSize: 11,
-    color: colors.violet,
+    color: colors.orange,
   },
   desc: {
     fontFamily: fonts.regular,
