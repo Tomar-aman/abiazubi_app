@@ -92,15 +92,27 @@ android {
             keyAlias 'androiddebugkey'
             keyPassword 'android'
         }
+        // Play Store upload key: set ABIAZUBI_UPLOAD_* in ~/.gradle/gradle.properties (never in the repo).
+        if (project.hasProperty('ABIAZUBI_UPLOAD_STORE_FILE')) {
+            release {
+                storeFile file(ABIAZUBI_UPLOAD_STORE_FILE)
+                storePassword ABIAZUBI_UPLOAD_STORE_PASSWORD
+                keyAlias ABIAZUBI_UPLOAD_KEY_ALIAS
+                keyPassword ABIAZUBI_UPLOAD_KEY_PASSWORD
+            }
+        }
     }
     buildTypes {
         debug {
             signingConfig signingConfigs.debug
         }
         release {
-            // Caution! In production, you need to generate your own keystore file.
-            // see https://reactnative.dev/docs/signed-apk-android.
-            signingConfig signingConfigs.debug
+            if (project.hasProperty('ABIAZUBI_UPLOAD_STORE_FILE')) {
+                signingConfig signingConfigs.release
+            } else {
+                logger.warn("ABIAZUBI_UPLOAD_* not set: release build is signed with the DEBUG key (not accepted by Google Play).")
+                signingConfig signingConfigs.debug
+            }
             minifyEnabled enableProguardInReleaseBuilds
             proguardFiles getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro"
         }

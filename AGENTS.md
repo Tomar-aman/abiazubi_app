@@ -76,7 +76,7 @@ EXPO_PUBLIC_API_URL=http://192.168.1.5:4000
 ```
 
 - No trailing slash. On a real phone `localhost` is the phone: use the PC's Wi-Fi IP while developing,
-  the real domain (e.g. `https://api.abiazubi.de`) in production.
+  the real domain (e.g. `https://api.abiazubi.app`) in production.
 - Public endpoints return **absolute** file URLs. Employer endpoints return **relative** ones
   (`/uploads/...`): prefix them with `EXPO_PUBLIC_API_URL` to display them, but send them back to the API
   unchanged (relative).
