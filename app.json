@@ -1,4 +1,9 @@
 {
   "name": "AbiAzubi",
-  "displayName": "Abi Azubi"
+  "displayName": "Abi Azubi",
+  "extra": {
+    "eas": {
+      "projectId": "76c01431-e71f-4eb0-b026-286cf3f6734f"
+    }
+  }
 }
