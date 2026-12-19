@@ -14,6 +14,7 @@ import { useNavigation } from '@react-navigation/native';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { useCities, useCompaniesInfinite } from '../../api/public';
 import type { Company } from '../../api/types';
+import { CityField } from '../../components/CityField';
 import { CityPickerModal } from '../../components/CityPickerModal';
 import { CompanyCard } from '../../components/CompanyCard';
 import { Icon } from '../../components/Icon';
@@ -115,20 +116,12 @@ export function CompaniesScreen() {
           ) : null}
         </View>
 
-        <PressableScale
-          onPress={() => setCityPickerOpen(true)}
-          accessibilityRole="button"
-          style={styles.inputBox}
-        >
-          <Icon name="location" size={20} color={colors.teal} />
-          <Text
-            style={[styles.cityText, selectedCity && styles.cityTextActive]}
-            numberOfLines={1}
-          >
-            {selectedCity ? selectedCity.name : t('allCities')}
-          </Text>
-          <Icon name="chevron" size={20} color={colors.n500} />
-        </PressableScale>
+        <CityField
+          city={selectedCity}
+          placeholder={t('allCities')}
+          onOpen={() => setCityPickerOpen(true)}
+          onClear={() => setSelectedCity(null)}
+        />
       </View>
 
       <View style={styles.filterSection}>
@@ -321,16 +314,6 @@ const styles = StyleSheet.create({
     fontSize: 14,
     color: colors.n900,
     paddingVertical: 0,
-  },
-  cityText: {
-    flex: 1,
-    fontFamily: fonts.regular,
-    fontSize: 14,
-    color: colors.n400,
-  },
-  cityTextActive: {
-    color: colors.n900,
-    fontFamily: fonts.medium,
   },
   filterSection: {
     paddingTop: 18,

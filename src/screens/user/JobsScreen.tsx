@@ -14,6 +14,7 @@ import { useNavigation } from '@react-navigation/native';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { useCities, useJobsInfinite, useJobTypes } from '../../api/public';
 import type { Job } from '../../api/types';
+import { CityField } from '../../components/CityField';
 import { CityPickerModal } from '../../components/CityPickerModal';
 import { Icon } from '../../components/Icon';
 import { JobCard } from '../../components/JobCard';
@@ -87,20 +88,12 @@ export function JobsScreen() {
           ) : null}
         </View>
 
-        <PressableScale
-          onPress={() => setCityPickerOpen(true)}
-          accessibilityRole="button"
-          style={styles.inputBox}
-        >
-          <Icon name="location" size={20} color={colors.teal} />
-          <Text
-            style={[styles.cityText, selectedCity && styles.cityTextActive]}
-            numberOfLines={1}
-          >
-            {selectedCity ? selectedCity.name : t('selectCity')}
-          </Text>
-          <Icon name="chevron" size={20} color={colors.n500} />
-        </PressableScale>
+        <CityField
+          city={selectedCity}
+          placeholder={t('selectCity')}
+          onOpen={() => setCityPickerOpen(true)}
+          onClear={() => setSelectedCity(null)}
+        />
       </View>
 
       <View style={styles.content}>
@@ -309,16 +302,6 @@ const styles = StyleSheet.create({
     fontSize: 14,
     color: colors.n900,
     paddingVertical: 0,
-  },
-  cityText: {
-    flex: 1,
-    fontFamily: fonts.regular,
-    fontSize: 14,
-    color: colors.n400,
-  },
-  cityTextActive: {
-    color: colors.n900,
-    fontFamily: fonts.medium,
   },
   content: {
     paddingTop: 14,

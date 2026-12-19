@@ -70,6 +70,7 @@ export const de = {
   companiesCountPlural: '{count} Unternehmen',
   noCompaniesFound: 'Keine Unternehmen gefunden.',
   resetFilters: 'Filter zurücksetzen',
+  clearCity: 'Stadt entfernen',
 
   // 04 Company Detail
   aboutUs: 'Über uns',

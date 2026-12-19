@@ -72,6 +72,7 @@ export const en: Dictionary = {
   companiesCountPlural: '{count} companies',
   noCompaniesFound: 'No companies found.',
   resetFilters: 'Reset filters',
+  clearCity: 'Clear city',
 
   // 04 Company Detail
   aboutUs: 'About us',
