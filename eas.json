@@ -9,7 +9,7 @@
       "autoIncrement": true,
       "ios": {
         "image": "latest",
-        "scheme": "UniRegional",
+        "scheme": "AbiAzubi",
         "buildConfiguration": "Release"
       }
     }
