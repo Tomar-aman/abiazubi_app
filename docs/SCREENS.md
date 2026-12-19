@@ -86,7 +86,7 @@ The three dots are a pager indicator (decorative).
 - The employer version of this tab adds "Abmelden".
 
 ### 08 Favoriten – Jobs / 09 Favoriten – Unternehmen
-- Segmented control Jobs | Unternehmen. Jobs sorted "Zuletzt" (last saved first), companies "A–Z".
+- Segmented control Unternehmen | Jobs, Unternehmen selected first. Jobs sorted "Zuletzt" (last saved first), companies "A–Z".
 - Stored locally (AsyncStorage) as snapshots so the list works offline:
   `{ type, id, title, subtitle, cities, logoUrl, phone, email, jobType, savedAt }`.
 - Same cards as 03 / 05. The heart removes the item.

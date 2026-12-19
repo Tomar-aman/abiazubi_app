@@ -27,7 +27,7 @@ export function FavouritesScreen() {
   const tabNav = useNavigation<BottomTabNavigationProp<UserTabParamList>>();
   const { favourites, removeFavourite } = useAppData();
 
-  const [segment, setSegment] = useState<'job' | 'company'>('job');
+  const [segment, setSegment] = useState<'job' | 'company'>('company');
   const [jobSortDesc, setJobSortDesc] = useState(true);
   const [companySortAsc, setCompanySortAsc] = useState(true);
 
@@ -54,8 +54,8 @@ export function FavouritesScreen() {
 
       <SegmentedControl
         segments={[
-          { key: 'job', label: t('tabJobs'), icon: 'work' },
           { key: 'company', label: t('tabCompanies'), icon: 'business' },
+          { key: 'job', label: t('tabJobs'), icon: 'work' },
         ]}
         value={segment}
         onChange={setSegment}

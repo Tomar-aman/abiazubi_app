@@ -1,6 +1,5 @@
 import React from 'react';
 import { ScrollView, StatusBar, StyleSheet, Text, View } from 'react-native';
-import LinearGradient from 'react-native-linear-gradient';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useNavigation } from '@react-navigation/native';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
@@ -10,6 +9,7 @@ import { Logo } from '../../components/Logo';
 import { useT } from '../../i18n';
 import type { RootStackParamList } from '../../navigation/types';
 import { BlurBlob } from '../../components/BlurBlob';
+import { GradientView } from '../../components/GradientView';
 import { colors, fonts, radii, shadows } from '../../theme/tokens';
 import { PressableScale } from '../../components/motion';
 
@@ -73,7 +73,7 @@ export function MoreScreen({ showLogout = false }: MoreScreenProps) {
       >
         <Text style={styles.pageTitle}>{t('moreTitle')}</Text>
 
-        <LinearGradient
+        <GradientView
           colors={[colors.teal, colors.tealDark]}
           start={{ x: 0, y: 0 }}
           end={{ x: 1, y: 1 }}
@@ -97,7 +97,7 @@ export function MoreScreen({ showLogout = false }: MoreScreenProps) {
             <Text style={styles.teaserBtnText}>{t('viewPricing')}</Text>
             <Icon name="arrow" size={16} color={colors.white} />
           </PressableScale>
-        </LinearGradient>
+        </GradientView>
 
         <View style={[styles.menuCard, shadows.card]}>
           {rows.map(row => {

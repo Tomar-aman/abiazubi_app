@@ -1,8 +1,8 @@
 import React from 'react';
 import { StyleProp, StyleSheet, View, ViewStyle } from 'react-native';
-import LinearGradient from 'react-native-linear-gradient';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { BlurBlob } from './BlurBlob';
+import { GradientView } from './GradientView';
 import { colors } from '../theme/tokens';
 
 interface TealHeaderProps {
@@ -21,7 +21,7 @@ export function TealHeader({
   const insets = useSafeAreaInsets();
 
   return (
-    <LinearGradient
+    <GradientView
       colors={[colors.teal, colors.tealDark]}
       start={{ x: 0, y: 0 }}
       end={{ x: 1, y: 1 }}
@@ -40,7 +40,7 @@ export function TealHeader({
       <View style={[styles.inner, { paddingBottom }, contentStyle]}>
         {children}
       </View>
-    </LinearGradient>
+    </GradientView>
   );
 }
 

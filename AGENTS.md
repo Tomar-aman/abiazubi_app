@@ -92,7 +92,7 @@ app/
   (user)/index.tsx               # 02 Start
   (user)/companies.tsx           # 03
   (user)/jobs.tsx                # 05
-  (user)/favourites.tsx          # 08 + 09 (segmented: Jobs | Unternehmen)
+  (user)/favourites.tsx          # 08 + 09 (segmented: Unternehmen | Jobs)
   (user)/more.tsx                # 07
   company/[id].tsx               # 04
   job/[id].tsx                   # 06

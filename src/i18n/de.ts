@@ -131,7 +131,7 @@ export const de = {
   loginHere: 'Hier anmelden',
 
   // 11 Login
-  employerLoginTitle: 'Arbeitgeber-Login',
+  employerLoginTitle: 'Unternehmen-Login',
   employerLoginSub:
     'Melde dich an, um deine Unternehmen und Jobs zu verwalten.',
   password: 'Passwort',

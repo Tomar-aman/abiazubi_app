@@ -133,7 +133,7 @@ export const en: Dictionary = {
   loginHere: 'Log in here',
 
   // 11 Login
-  employerLoginTitle: 'Employer login',
+  employerLoginTitle: 'Company login',
   employerLoginSub: 'Log in to manage your companies and jobs.',
   password: 'Password',
   rememberMe: 'Remember me',
