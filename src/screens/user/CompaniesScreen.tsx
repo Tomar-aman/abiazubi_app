@@ -20,6 +20,7 @@ import { CompanyCard } from '../../components/CompanyCard';
 import { Icon } from '../../components/Icon';
 import { EmptyState, ErrorState, ListSkeleton } from '../../components/States';
 import { TealHeader } from '../../components/TealHeader';
+import { useScreenText } from '../../api/screenTexts';
 import { useT } from '../../i18n';
 import type { RootStackParamList } from '../../navigation/types';
 import { useAppData } from '../../store/AppDataContext';
@@ -59,6 +60,7 @@ const LETTERS = [
 
 export function CompaniesScreen() {
   const { t } = useT();
+  const st = useScreenText();
   const navigation =
     useNavigation<NativeStackNavigationProp<RootStackParamList>>();
   const { selectedCity, setSelectedCity, isFavourite, toggleCompanyFavourite } =
@@ -94,8 +96,8 @@ export function CompaniesScreen() {
   const renderHeader = () => (
     <View>
       <TealHeader paddingBottom={64}>
-        <Text style={styles.headTitle}>{t('companiesHeadTitle')}</Text>
-        <Text style={styles.headSub}>{t('companiesHeadSub')}</Text>
+        <Text style={styles.headTitle}>{st('companiesHeadTitle')}</Text>
+        <Text style={styles.headSub}>{st('companiesHeadSub')}</Text>
       </TealHeader>
 
       <View style={[styles.searchCard, shadows.float]}>

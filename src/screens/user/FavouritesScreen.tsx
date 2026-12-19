@@ -10,6 +10,7 @@ import { JobCard } from '../../components/JobCard';
 import { SegmentedControl } from '../../components/SegmentedControl';
 import { EmptyState } from '../../components/States';
 import { TealHeader } from '../../components/TealHeader';
+import { useScreenText } from '../../api/screenTexts';
 import { useT } from '../../i18n';
 import type {
   RootStackParamList,
@@ -22,6 +23,7 @@ import { FadeInView, PressableScale } from '../../components/motion';
 
 export function FavouritesScreen() {
   const { t } = useT();
+  const st = useScreenText();
   const rootNav =
     useNavigation<NativeStackNavigationProp<RootStackParamList>>();
   const tabNav = useNavigation<BottomTabNavigationProp<UserTabParamList>>();
@@ -48,8 +50,8 @@ export function FavouritesScreen() {
   const renderHeader = () => (
     <View>
       <TealHeader paddingBottom={64}>
-        <Text style={styles.headTitle}>{t('favoritesTitle')}</Text>
-        <Text style={styles.headSub}>{t('favoritesSub')}</Text>
+        <Text style={styles.headTitle}>{st('favoritesTitle')}</Text>
+        <Text style={styles.headSub}>{st('favoritesSub')}</Text>
       </TealHeader>
 
       <SegmentedControl

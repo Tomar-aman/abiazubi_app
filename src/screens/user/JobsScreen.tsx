@@ -20,6 +20,7 @@ import { Icon } from '../../components/Icon';
 import { JobCard } from '../../components/JobCard';
 import { EmptyState, ErrorState, ListSkeleton } from '../../components/States';
 import { TealHeader } from '../../components/TealHeader';
+import { useScreenText } from '../../api/screenTexts';
 import { useT } from '../../i18n';
 import type { RootStackParamList } from '../../navigation/types';
 import { useAppData } from '../../store/AppDataContext';
@@ -29,6 +30,7 @@ import { FadeInView, PressableScale } from '../../components/motion';
 
 export function JobsScreen() {
   const { t } = useT();
+  const st = useScreenText();
   const navigation =
     useNavigation<NativeStackNavigationProp<RootStackParamList>>();
   const { selectedCity, setSelectedCity, isFavourite, toggleJobFavourite } =
@@ -66,8 +68,8 @@ export function JobsScreen() {
   const renderHeader = () => (
     <View>
       <TealHeader paddingBottom={64}>
-        <Text style={styles.headTitle}>{t('jobsHeadTitle')}</Text>
-        <Text style={styles.headSub}>{t('jobsHeadSub')}</Text>
+        <Text style={styles.headTitle}>{st('jobsHeadTitle')}</Text>
+        <Text style={styles.headSub}>{st('jobsHeadSub')}</Text>
       </TealHeader>
 
       <View style={[styles.searchCard, shadows.float]}>

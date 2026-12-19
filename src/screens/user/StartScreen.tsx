@@ -8,6 +8,7 @@ import { Button } from '../../components/Button';
 import { CityPickerModal } from '../../components/CityPickerModal';
 import { Icon } from '../../components/Icon';
 import { Logo } from '../../components/Logo';
+import { useScreenText } from '../../api/screenTexts';
 import { useT } from '../../i18n';
 import type { UserTabParamList } from '../../navigation/types';
 import { useAppData } from '../../store/AppDataContext';
@@ -19,6 +20,7 @@ type Props = BottomTabScreenProps<UserTabParamList, 'Start'>;
 
 export function StartScreen({ navigation }: Props) {
   const { t } = useT();
+  const st = useScreenText();
   const insets = useSafeAreaInsets();
   const { selectedCity, setSelectedCity } = useAppData();
   const { data: citiesData } = useCities();
@@ -65,13 +67,23 @@ export function StartScreen({ navigation }: Props) {
       >
         <View style={styles.welcomePill}>
           <View style={styles.welcomeDot} />
-          <Text style={styles.welcomePillText}>{t('welcomePill')}</Text>
+          <Text style={styles.welcomePillText}>{st('welcomePill')}</Text>
         </View>
 
         <Text style={styles.headline}>
-          {t('startTitlePrefix')}
-          <Text style={styles.headlineOrange}>Abi </Text>
-          <Text style={styles.headlineTeal}>Azubi</Text>
+          {/* "Abi Azubi" in the title is shown in the brand colours */}
+          {st('startTitle')
+            .split(/(Abi Azubi)/)
+            .map((part, i) =>
+              part === 'Abi Azubi' ? (
+                <Text key={i}>
+                  <Text style={styles.headlineOrange}>Abi </Text>
+                  <Text style={styles.headlineTeal}>Azubi</Text>
+                </Text>
+              ) : (
+                part
+              ),
+            )}
         </Text>
 
         <LinearGradient
@@ -81,7 +93,7 @@ export function StartScreen({ navigation }: Props) {
           style={styles.accentBar}
         />
 
-        <Text style={styles.body}>{t('startBody')}</Text>
+        <Text style={styles.body}>{st('startBody')}</Text>
 
         <View style={[styles.heroCard, shadows.elev]}>
           <LinearGradient
@@ -102,8 +114,8 @@ export function StartScreen({ navigation }: Props) {
                 <Icon name="location" size={24} color={colors.white} />
               </LinearGradient>
               <View style={styles.heroHeaderTexts}>
-                <Text style={styles.heroCardTitle}>{t('startCardTitle')}</Text>
-                <Text style={styles.heroCardSub}>{t('startCardSub')}</Text>
+                <Text style={styles.heroCardTitle}>{st('startCardTitle')}</Text>
+                <Text style={styles.heroCardSub}>{st('startCardSub')}</Text>
               </View>
             </View>
 
@@ -130,7 +142,7 @@ export function StartScreen({ navigation }: Props) {
             </PressableScale>
 
             <Button
-              label={t('startSearchBtn')}
+              label={st('startSearchBtn')}
               variant="primary"
               onPress={handleStartSearch}
               rightIcon={<Icon name="arrow" size={20} color={colors.white} />}
