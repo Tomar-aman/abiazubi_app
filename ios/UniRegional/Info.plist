@@ -75,6 +75,12 @@
 	</array>
 	<key>UIViewControllerBasedStatusBarAppearance</key>
 	<true/>
+	<key>NSPhotoLibraryUsageDescription</key>
+	<string>Abi Azubi benötigt Zugriff auf deine Fotos, damit du Logo und Bilder für dein Unternehmensprofil hochladen kannst.</string>
+	<key>NSCameraUsageDescription</key>
+	<string>Abi Azubi benötigt Zugriff auf die Kamera, damit du Fotos für dein Unternehmensprofil aufnehmen kannst.</string>
+	<key>ITSAppUsesNonExemptEncryption</key>
+	<false/>
 	<key>UIAppFonts</key>
 	<array>
 		<string>Poppins-Regular.ttf</string>
