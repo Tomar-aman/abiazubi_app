@@ -128,10 +128,11 @@ export function CompanyDetailView({
               <Text style={styles.companyName} numberOfLines={2}>
                 {data.name}
               </Text>
-              {addressText ? (
+              {/* the cities; the full address is in the contact box */}
+              {data.citiesText ? (
                 <View style={styles.addrRow}>
                   <Icon name="location" size={16} color={colors.teal} />
-                  <Text style={styles.addrText}>{addressText}</Text>
+                  <Text style={styles.addrText}>{data.citiesText}</Text>
                 </View>
               ) : null}
             </View>
