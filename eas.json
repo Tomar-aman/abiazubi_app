@@ -4,6 +4,14 @@
     "appVersionSource": "remote"
   },
   "build": {
+    "development": {
+      "distribution": "internal",
+      "ios": {
+        "image": "latest",
+        "scheme": "AbiAzubi",
+        "buildConfiguration": "Debug"
+      }
+    },
     "production": {
       "distribution": "store",
       "autoIncrement": true,

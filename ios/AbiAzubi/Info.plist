@@ -75,6 +75,8 @@
 	</array>
 	<key>UIViewControllerBasedStatusBarAppearance</key>
 	<true/>
+	<key>NSLocalNetworkUsageDescription</key>
+	<string>Nur für Entwickler-Builds: Verbindung zum Entwicklungsrechner im lokalen Netzwerk.</string>
 	<key>NSPhotoLibraryUsageDescription</key>
 	<string>Abi Azubi benötigt Zugriff auf deine Fotos, damit du Logo und Bilder für dein Unternehmensprofil hochladen kannst.</string>
 	<key>NSCameraUsageDescription</key>
