@@ -8,8 +8,8 @@ import {
   View,
   ViewStyle,
 } from 'react-native';
-import LinearGradient from 'react-native-linear-gradient';
 import { colors, fonts, radii, shadows } from '../theme/tokens';
+import { GradientView } from './GradientView';
 import { PressableScale } from './motion';
 
 type Variant = 'primary' | 'outline' | 'teal' | 'neutral' | 'danger';
@@ -88,14 +88,14 @@ export function Button({
           style,
         ]}
       >
-        <LinearGradient
+        <GradientView
           colors={[colors.orange, colors.orangeDark]}
           start={{ x: 0, y: 0 }}
           end={{ x: 1, y: 1 }}
           style={styles.primaryGrad}
         >
           {content}
-        </LinearGradient>
+        </GradientView>
       </PressableScale>
     );
   }
@@ -123,13 +123,16 @@ export function Button({
 }
 
 const styles = StyleSheet.create({
+  // No overflow:hidden here: on iOS it would clip the glow shadow.
   primaryWrap: {
     height: 56,
     borderRadius: radii.xl,
-    overflow: 'hidden',
   },
   primaryGrad: {
     flex: 1,
+    alignSelf: 'stretch',
+    borderRadius: radii.xl,
+    overflow: 'hidden',
     alignItems: 'center',
     justifyContent: 'center',
     paddingHorizontal: 16,

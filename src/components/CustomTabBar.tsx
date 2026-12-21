@@ -68,6 +68,8 @@ export function CustomTabBar({
               <Text
                 style={[styles.label, isFocused && styles.labelActive]}
                 numberOfLines={1}
+                adjustsFontSizeToFit
+                minimumFontScale={0.8}
               >
                 {label}
               </Text>
@@ -149,12 +151,13 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     justifyContent: 'space-around',
     alignItems: 'center',
-    paddingHorizontal: 8,
+    paddingHorizontal: 4,
     paddingTop: 4,
   },
   tab: {
     flex: 1,
     alignItems: 'center',
+    paddingHorizontal: 1,
     gap: 2,
     minHeight: 44,
     justifyContent: 'center',

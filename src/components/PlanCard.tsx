@@ -60,8 +60,12 @@ export function PlanCard({
         <View style={styles.features}>
           {plan.features.map((f, i) => (
             <View key={i} style={styles.featureRow}>
-              <View style={styles.check}>
-                <Icon name="check" size={11} color={colors.teal} />
+              <View style={[styles.check, shadows.glowGreen]}>
+                {/* dark copy 1px lower = a small shadow under the white tick */}
+                <View style={styles.tickShadow}>
+                  <Icon name="check" size={14} color={colors.checkGreenDark} />
+                </View>
+                <Icon name="check" size={14} color={colors.white} />
               </View>
               <Text style={styles.featureText}>{f}</Text>
             </View>
@@ -154,14 +158,18 @@ const styles = StyleSheet.create({
     gap: 10,
   },
   check: {
-    width: 18,
-    height: 18,
-    borderRadius: 9,
-    borderWidth: 1.5,
-    borderColor: colors.teal,
+    width: 22,
+    height: 22,
+    borderRadius: 11,
+    backgroundColor: colors.checkGreen,
     alignItems: 'center',
     justifyContent: 'center',
-    marginTop: 1,
+    marginTop: -1,
+  },
+  tickShadow: {
+    position: 'absolute',
+    top: 5,
+    left: 4,
   },
   featureText: {
     flex: 1,

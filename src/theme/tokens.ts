@@ -29,6 +29,8 @@ export const colors = {
   danger: '#E53E3E',
   dangerTint: '#FFF5F5',
   success: '#2F855A',
+  checkGreen: '#43A047',
+  checkGreenDark: '#2E7D32',
   successTrack: '#38A169',
   successTint: '#F0FFF4',
   wordBlue: '#2B6CB0',
@@ -92,6 +94,18 @@ export const spacing = {
 } as const;
 
 export const shadows: Record<string, ViewStyle> = {
+  glowGreen: Platform.select({
+    ios: {
+      shadowColor: '#2E7D32',
+      shadowOffset: { width: 0, height: 2 },
+      shadowOpacity: 0.35,
+      shadowRadius: 3,
+    },
+    default: {
+      elevation: 3,
+      shadowColor: '#2E7D32',
+    },
+  }),
   card: Platform.select({
     ios: {
       shadowColor: '#000000',

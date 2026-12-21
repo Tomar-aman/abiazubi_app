@@ -27,7 +27,7 @@ export function FavouritesScreen() {
   const rootNav =
     useNavigation<NativeStackNavigationProp<RootStackParamList>>();
   const tabNav = useNavigation<BottomTabNavigationProp<UserTabParamList>>();
-  const { favourites, removeFavourite } = useAppData();
+  const { favourites, confirmRemoveFavourite } = useAppData();
 
   const [segment, setSegment] = useState<'job' | 'company'>('company');
   const [jobSortDesc, setJobSortDesc] = useState(true);
@@ -105,7 +105,9 @@ export function FavouritesScreen() {
             phone={item.phone}
             email={item.email}
             isFavourite
-            onToggleFavourite={() => removeFavourite('company', item.id)}
+            onToggleFavourite={() =>
+              confirmRemoveFavourite('company', item.id, item.title)
+            }
             onPress={() =>
               rootNav.navigate('CompanyDetail', { companyId: item.id })
             }
@@ -126,7 +128,9 @@ export function FavouritesScreen() {
           phone={item.phone}
           email={item.email}
           isFavourite
-          onToggleFavourite={() => removeFavourite('job', item.id)}
+          onToggleFavourite={() =>
+            confirmRemoveFavourite('job', item.id, item.title)
+          }
           onPress={() => rootNav.navigate('JobDetail', { jobId: item.id })}
         />
       </FadeInView>

@@ -114,7 +114,6 @@ export function CityPickerModal({
                 />
                 <Text style={[styles.rowText, active && styles.rowTextActive]}>
                   {item.name}
-                  {item.zip ? ` (${item.zip})` : ''}
                 </Text>
                 {active ? (
                   <Icon name="check" size={20} color={colors.teal} />

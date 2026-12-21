@@ -234,7 +234,19 @@ export function ContactScreen({ navigation }: Props) {
                           />
                         ) : (
                           <Text style={styles.consentFallback}>
-                            {t('contactConsentRequired')}
+                            {t('contactConsentBefore')}
+                            <Text
+                              style={styles.consentLink}
+                              accessibilityRole="link"
+                              onPress={() =>
+                                navigation.navigate('Legal', {
+                                  slug: 'privacy',
+                                })
+                              }
+                            >
+                              {t('contactConsentLink')}
+                            </Text>
+                            {t('contactConsentAfter')}
                           </Text>
                         )}
                       </View>
@@ -311,6 +323,11 @@ const styles = StyleSheet.create({
     fontSize: 11.5,
     lineHeight: 17,
     color: colors.n500,
+  },
+  consentLink: {
+    fontFamily: fonts.semiBold,
+    color: colors.teal,
+    textDecorationLine: 'underline',
   },
   errorText: {
     fontFamily: fonts.medium,

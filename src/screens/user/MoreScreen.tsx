@@ -32,7 +32,7 @@ export function MoreScreen({ showLogout = false }: MoreScreenProps) {
     },
     {
       label: t('pricing'),
-      icon: 'money',
+      icon: 'searchLeft',
       onPress: () => navigation.navigate('Pricing'),
     },
     {

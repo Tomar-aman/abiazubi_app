@@ -3,8 +3,11 @@ import React, {
   useCallback,
   useContext,
   useEffect,
+  useRef,
   useState,
 } from 'react';
+import { ConfirmDialog } from '../components/ConfirmDialog';
+import { useT } from '../i18n';
 import type { City, Company, FavouriteSnapshot, Job } from '../api/types';
 import { formatCities } from '../utils/format';
 import {
@@ -37,6 +40,12 @@ interface AppDataContextValue {
     >,
   ) => void;
   removeFavourite: (type: 'job' | 'company', id: string) => void;
+  /** Asks "remove <name>?" first, then removes. */
+  confirmRemoveFavourite: (
+    type: 'job' | 'company',
+    id: string,
+    name: string,
+  ) => void;
 }
 
 const AppDataContext = createContext<AppDataContextValue | null>(null);
@@ -46,6 +55,21 @@ export function AppDataProvider({ children }: { children: React.ReactNode }) {
   const [welcomeSeen, setWelcomeSeen] = useState(false);
   const [selectedCity, setSelectedCityState] = useState<City | null>(null);
   const [favourites, setFavourites] = useState<FavouriteSnapshot[]>([]);
+  const { t } = useT();
+  const favRef = useRef<FavouriteSnapshot[]>([]);
+  favRef.current = favourites;
+  // Removing a favourite asks first: { name, run } while the dialog is open.
+  const [pendingRemove, setPendingRemove] = useState<{
+    name: string;
+    run: () => void;
+  } | null>(null);
+  // keeps the name while the dialog animates out
+  const lastRemoveName = useRef('');
+  if (pendingRemove) {
+    lastRemoveName.current = pendingRemove.name;
+  }
+  const isSaved = (type: 'job' | 'company', id: string) =>
+    favRef.current.some(f => f.type === type && f.id === id);
 
   useEffect(() => {
     let active = true;
@@ -92,6 +116,12 @@ export function AppDataProvider({ children }: { children: React.ReactNode }) {
     });
   }, []);
 
+  const confirmRemoveFavourite = useCallback(
+    (type: 'job' | 'company', id: string, name: string) =>
+      setPendingRemove({ name, run: () => removeFavourite(type, id) }),
+    [removeFavourite],
+  );
+
   const toggleCompanyFavourite = useCallback(
     (
       company: Pick<
@@ -99,6 +129,13 @@ export function AppDataProvider({ children }: { children: React.ReactNode }) {
         '_id' | 'name' | 'cities' | 'logo' | 'phone' | 'mobile' | 'email'
       >,
     ) => {
+      if (isSaved('company', company._id)) {
+        setPendingRemove({
+          name: company.name,
+          run: () => removeFavourite('company', company._id),
+        });
+        return;
+      }
       setFavourites(prev => {
         const exists = prev.some(
           f => f.type === 'company' && f.id === company._id,
@@ -124,7 +161,8 @@ export function AppDataProvider({ children }: { children: React.ReactNode }) {
         return next;
       });
     },
-    [],
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [removeFavourite],
   );
 
   const toggleJobFavourite = useCallback(
@@ -134,6 +172,13 @@ export function AppDataProvider({ children }: { children: React.ReactNode }) {
         '_id' | 'title' | 'company' | 'jobTypes' | 'applicationEmail' | 'phone'
       >,
     ) => {
+      if (isSaved('job', job._id)) {
+        setPendingRemove({
+          name: job.title,
+          run: () => removeFavourite('job', job._id),
+        });
+        return;
+      }
       setFavourites(prev => {
         const exists = prev.some(f => f.type === 'job' && f.id === job._id);
         const next = exists
@@ -157,7 +202,8 @@ export function AppDataProvider({ children }: { children: React.ReactNode }) {
         return next;
       });
     },
-    [],
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [removeFavourite],
   );
 
   return (
@@ -173,9 +219,23 @@ export function AppDataProvider({ children }: { children: React.ReactNode }) {
         toggleCompanyFavourite,
         toggleJobFavourite,
         removeFavourite,
+        confirmRemoveFavourite,
       }}
     >
       {children}
+      <ConfirmDialog
+        visible={!!pendingRemove}
+        icon="favorite"
+        title={t('removeFavouriteTitle')}
+        body={t('removeFavouriteBody', { name: lastRemoveName.current })}
+        cancelLabel={t('no')}
+        confirmLabel={t('yes')}
+        onCancel={() => setPendingRemove(null)}
+        onConfirm={() => {
+          pendingRemove?.run();
+          setPendingRemove(null);
+        }}
+      />
     </AppDataContext.Provider>
   );
 }

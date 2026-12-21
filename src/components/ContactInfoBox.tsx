@@ -1,12 +1,14 @@
 import React from 'react';
 import { Linking, StyleSheet, Text, View } from 'react-native';
 import type { ContactPage } from '../api/types';
+import { useT } from '../i18n';
 import { colors, fonts, radii, shadows } from '../theme/tokens';
 import { Icon } from './Icon';
 import { FadeInView, PressableScale } from './motion';
 
 /** "Kontaktieren Sie uns gerne:" box: phone (tap = call), timing, e-mail (tap = mail). Hidden when empty. */
 export function ContactInfoBox({ page }: { page: ContactPage }) {
+  const { t } = useT();
   if (!page.phone && !page.email && !page.boxTitle) {
     return null;
   }
@@ -32,7 +34,11 @@ export function ContactInfoBox({ page }: { page: ContactPage }) {
           <View style={styles.divider} />
           <PressableScale
             onPress={() =>
-              Linking.openURL(`mailto:${page.email}`).catch(() => undefined)
+              Linking.openURL(
+                `mailto:${page.email}?subject=${encodeURIComponent(
+                  t('contactEmailSubject'),
+                )}`,
+              ).catch(() => undefined)
             }
             accessibilityRole="link"
             hitSlop={8}
